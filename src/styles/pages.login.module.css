@@ -1,0 +1,78 @@
+/* login.module.css */
+.container {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  /* background-color: lightblue; */
+  background: url('../../public/login2.png');
+  /* background-repeat: repeat; */
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  /* background:-moz-linear-gradient(rgb(46, 46, 202), rgb(98, 188, 218)); */
+  /* background-size: 20px; */
+}
+
+.formContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 14px;
+  /* box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); */
+  box-shadow: 0 0 10px rgb(228, 228, 228, 0.4);
+  height: 50%;
+  min-height: 260px;
+  width: 25%;
+  min-width: 350px;
+  max-width: 440px;
+}
+
+.welcome {
+  font-size: xx-large;
+  /* font-weight: bold; */
+  color: var(--color-iii);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  vertical-align: middle;
+}
+
+.formItem {
+  margin-bottom: 16px;
+  position: relative;
+  right: 15px;
+}
+
+.imageContainer {
+  height: 50%;
+  width: 320px;
+  border-radius: 0 8px 8px 0;
+  align-items: end;
+}
+
+.image {
+  height: 100%;
+  width: 95%;
+  border-radius: 0 8px 8px 0;
+}
+
+.backButton {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  height: 22px;
+  width: 22px;
+}
+
+.backIcon {
+  height: 22px;
+  width: 25px;
+}

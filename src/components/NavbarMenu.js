@@ -1,0 +1,67 @@
+import React from "react";
+import styles from "../styles/navbar.module.css";
+import { MenuOutlined } from "@ant-design/icons";
+import { ConfigProvider, Popover, Button } from "antd";
+import { logout } from "../utils/service";
+import { useAuth } from "utils/AuthProvider";
+import { useNavigate } from "react-router-dom";
+
+const NavbarMenu = () => {
+  const { user } = useAuth();
+  const navigate = useNavigate();
+
+  const handleThemeSwitch = () => {
+    console.log(".... theme switched");
+  };
+
+  const handleLogout = async () => {
+    await logout(user._id);
+    navigate("/login")
+    localStorage.removeItem("user");
+    console.log(".... logout");
+  };
+
+  const menuItems = [
+    // { label: "Light Theme", onclick: handleThemeSwitch },
+    { label: "Logout", onclick: handleLogout },
+  ];
+
+  const menu = (
+    <div className={styles.menuContainer}>
+      {menuItems.map((menuItem, index) => (
+        <Button
+          className={styles.menuItem}
+          color="default"
+          variant="outlined"
+          onClick={menuItem.onclick}
+          key={index}
+        >
+          {menuItem.label}
+        </Button>
+      ))}
+    </div>
+  );
+
+  return (
+    <ConfigProvider
+      theme={{
+        components: {
+          Button: {
+            defaultHoverBg: "",
+            defaultHoverBorderColor: "#162336",
+            defaultHoverColor: "#162336",
+            defaultActiveBg: "",
+            defaultActiveBorderColor: "#4d818c",
+            defaultActiveColor: "#4d818c",
+          },
+        },
+      }}
+    >
+      <Popover content={menu} placement="bottomRight" trigger="click">
+        <MenuOutlined className={styles.menu} />
+      </Popover>
+    </ConfigProvider>
+  );
+};
+
+export default NavbarMenu;

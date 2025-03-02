@@ -1,0 +1,28 @@
+.formInput {
+  /* background-color: red; */
+}
+
+.formSpan {
+  display: block;
+  cursor: not-allowed;
+  background-color: #f5f5f5;
+  border: 1px solid #d9d9d9;
+  border-radius: 6px;
+  color: rgba(0, 0, 0, 0.85);
+  min-height: 22px;
+  width: 9.5vw;
+  line-height: 22px;
+  padding: 4px 11px;
+  font-size: 14px;
+}
+
+.label {
+  color: #162336;
+  /* font-weight: bolder;
+  font-size: medium; */
+  font-size: large;
+}
+
+@media screen and (max-width: 800px) {
+
+}

@@ -1,0 +1,164 @@
+.container {
+  min-height: 71vh;
+  max-height: 80vh;
+  max-width: 100%;
+  margin-top: 5vh;
+  margin-right: 2vw;
+  border-radius: 0 10px 10px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  background: #4d818c;
+  background: var(--color-i);
+}
+
+.headerContainer {
+  width: inherit;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.header {
+  width: inherit;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  padding: 1.5vh;
+  padding-left: 3vw;
+  padding-right: 1vw;
+}
+
+.header div {
+  font-size: x-large;
+  color: white;
+  margin-top: auto;
+  margin-bottom: auto;
+  font-weight: bold;
+  color: #f4d32c;
+}
+
+.header span {
+  font-size: small;
+  font-weight: bold;
+  color: white;
+  margin-top: auto;
+  margin-bottom: auto;
+  background-color: #325765;
+  padding: 8px 12px 8px 12px;
+  cursor: pointer;
+  box-shadow: 1px 1px 5px 2px #ffffff9f;
+}
+
+.header .activeEdit {
+  color: #f4d32c;
+  box-shadow: 1px 1px 5px 2px #f4d32c;
+}
+
+.header span:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.headerBottomLine {
+  height: 1.2px;
+  width: inherit;
+  background-color: #162336;
+}
+
+.formContainer {
+  height: 100%;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.form {
+  max-height: 100%;
+  margin: auto;
+  display: flex;
+}
+
+.form > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  margin-right: 5vw;
+  margin-left: 5vw;
+}
+
+.form > div > div {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 2.5vh;
+  margin-top: 2.5vh;
+}
+
+.form div div input {
+  margin-bottom: 20px;
+  background-color: #ffffffe2;
+  height: auto;
+  width: auto;
+  border: none;
+  font-size: medium;
+  overflow-x: scroll;
+  border-radius: 0px 0px 6px 6px;
+  text-wrap-mode: wrap;
+}
+
+.form div div input:disabled {
+  background-color: #cdcdcd;
+  color: #555;
+}
+
+.form div div label {
+  background-color: #162336;
+  color: #fff;
+  text-align: center;
+  font-weight: bold;
+  font-family: "Segoe UI", Tahoma, Verdana, sans-serif;
+  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  border-radius: 6px 6px 0px 0px;
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
+
+.deleteButton {
+  font-weight: bold;
+  color: #f4d32c;
+  /* background-color: rgba(0, 0, 0, 0.1); */
+}
+/* @TODO: fix hover for button */
+.deleteButton:hover {
+  background-color: blue;
+  color: blue;
+}
+
+.getDataButton {
+  font-weight: bold;
+  background-color: var(--color-wi);
+  border-color: var(--color-iii);
+  color: var(--color-iii);
+}
+
+.formActions {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.actionButton {
+  margin-left: 1vw;
+  margin-right: 1vw;
+}
+
+.emptyView {
+  margin: auto;
+  align-items: center;
+  color: #cc171d;
+  color: #fff;
+  color: #162336;
+  z-index: 10;
+  font-weight: bold;
+  font-size: 32px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}

@@ -1,0 +1,95 @@
+.container {
+  height: 100vh;
+  width: 100vw;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+
+  background-color: rgba(107, 91, 111, 0.244);
+  background-color: #fff;
+}
+
+
+.app {
+  height: auto;
+  width: 75vw;
+  margin: auto;
+  padding: 0;
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  box-shadow: 10px 10px 25px 8px rgba(0,0,0,0.17);
+  border-radius: 20px;
+  overflow: hidden;
+
+}
+
+.innerContainer {
+  height: auto;
+  width: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: #fff;
+}
+
+.list {
+  width: 25vw;
+  width: 33%;
+  min-height: 80vh;
+  max-height: 93.5vh;
+  margin-top: auto;
+  margin-bottom: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+
+  background-color: #4d818c;
+  background-color: #fff;
+}
+
+.view {
+  width: 50vw;
+  width: 67%;
+  min-height: 80vh;
+  max-height: 93.5vh;
+  margin-top: auto;
+  margin-bottom: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+
+  background-color: #4d818c;
+  background-color: #fff;
+}
+
+@media (max-width: 750px) {
+  .app {
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  .list {
+    max-height: 20vh;
+    min-height: 20vh;
+    width: 80vw;
+    margin: auto;
+    margin-bottom: 0;
+    margin-top: 3vh;
+    align-items: center;
+  }
+
+  .view {
+    max-height: 40vh;
+    min-height: 40vh;
+    width: 80vw;
+    min-height: 80vh;
+    max-height: 93.5vh;
+    margin: auto;
+    margin-top: 0;
+    margin-bottom: 3vh;
+    align-items: center;
+  }
+}

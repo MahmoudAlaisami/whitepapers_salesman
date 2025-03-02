@@ -1,0 +1,35 @@
+.container {
+  height: 100%;
+  margin: 0px;
+  border-radius: 12px;
+  width: 100%;
+  /* background-color: rgb(96, 203, 238); */
+}
+
+.header {
+  height: 7%;
+  /* background-color: blue; */
+}
+
+.contentContainer {
+  padding-top: 20px;
+  height: 100%;
+  width: 100%;
+  background-color: brown;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.table {
+  left: 20%;
+  position: relative;
+}
+
+.sideBar {
+  background-color: blue;
+  width: 20%;
+  height: 100%;
+  /* left: 0; */
+}
