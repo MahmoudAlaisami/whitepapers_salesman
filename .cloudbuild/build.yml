@@ -1,0 +1,62 @@
+vversion: "3.0"
+steps:
+  PRE_BUILD:
+    - checkout:
+        name: "Checkout Code"
+        inputs:
+          scm: "codehub"
+          url: "git@repo.codearts.tr-west-1.huaweicloud.com:b138437b32454cd381f1532e7d3a0058/services/base-service.git"
+          branch: "alpha"
+          lfs: false
+          submodule: false
+
+  BUILD:
+    - sh:
+        name: "Install Node.js"
+        inputs:
+          command: |
+            curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.3/install.sh | bash
+            export NVM_DIR="$([ -z "${XDG_CONFIG_HOME-}" ] && printf %s "${HOME}/.nvm" || printf %s "${XDG_CONFIG_HOME}/nvm")"
+            [ -s "$NVM_DIR/nvm.sh" ] && source "$NVM_DIR/nvm.sh"
+            nvm install 16
+            nvm use 16
+            node --version
+            echo 'export PATH="$HOME/.nvm/versions/node/v16/bin:$PATH"' >> ~/.bashrc
+            export PATH="$HOME/.nvm/versions/node/v16/bin:$PATH"
+
+    - sh:
+        name: "Install nps Globally"
+        inputs:
+          command: |
+            export NVM_DIR="$HOME/.nvm"
+            [ -s "$NVM_DIR/nvm.sh" ] && source "$NVM_DIR/nvm.sh"
+            npm i -g nps
+            nps --version
+
+    - sh:
+        name: "Run nps Build"
+        inputs:
+          command: |
+            export NVM_DIR="$HOME/.nvm"
+            [ -s "$NVM_DIR/nvm.sh" ] && source "$NVM_DIR/nvm.sh"
+            npm install
+            nps build
+            ls -l dist
+
+    - sh:
+        name: "Setup SSH for Deployment"
+        inputs:
+          command: |
+            mkdir -p ~/.ssh
+            chmod 700 ~/.ssh
+            ssh-keyscan -H ${whitepapers_instance_ip} >> ~/.ssh/known_hosts
+            chmod 600 ~/.ssh/known_hosts
+            chmod 600 ./KeyPair-e21d.huawei.pem
+
+  FINAL:
+    - sh:
+        name: "Deploy to ECS"
+        inputs:
+          command: |
+            scp -i ./KeyPair-e21d.huawei.pem -o StrictHostKeyChecking=no -r dist/* ${whitepapers_instance_user}@${whitepapers_instance_ip}:/root/whitepapers/salesman
+            ssh -i ./KeyPair-e21d.huawei.pem -o StrictHostKeyChecking=no ${whitepapers_instance_user}@${whitepapers_instance_ip} "cd /root/whitepapers/salesman && npm install  && kill -9 $(lsof -t -i:5001 2>/dev/null) || true && nohup nps serve > /dev/null 2>&1 &"

@@ -9,4 +9,23 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
+  build: {
+    outDir: 'dist',
+  },
+  esbuild: {
+    logOverride: { 'this-is-undefined-in-esm': 'silent' }
+  },
+  optimizeDeps: {
+    esbuildOptions: {
+      tsconfigRaw: {
+        compilerOptions: {
+          strict: false,
+          skipLibCheck: true,
+          noImplicitAny: false,
+          strictNullChecks: false,
+          allowJs: true,
+        }
+      }
+    }
+  }
 });

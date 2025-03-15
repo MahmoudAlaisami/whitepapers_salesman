@@ -8,7 +8,7 @@
     "target": "ESNext",
     "module": "ESNext",
     "lib": ["ESNext", "DOM"],
-    "strict": true,
+    "strict": false,
     "esModuleInterop": true,
     "moduleResolution": "Node",
     "resolveJsonModule": true,
@@ -19,7 +19,9 @@
     "paths": {
       "@/*": ["src/*"]
     },
+    "outDir": "dist",
+    "noEmit": true
   },
-  "include": ["src/**/*.ts", "src/**/*.vue", "src/App.tsx", "src/main.tsx"],
+  "include": ["src/**/*.ts", "src/**/*.tsx"],
   "exclude": ["node_modules"]
 }

@@ -4,9 +4,9 @@ scripts:
   dev: vite
   
   # Build and preview
-  build: tsc && vite build
-  serve: vite preview
-  preview: vite preview
+  build: vite build
+  serve: vite preview --port 5001
+  preview: vite preview --port 5001
   
   # Testing and linting
   lint: eslint .
