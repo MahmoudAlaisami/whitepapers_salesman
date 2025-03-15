@@ -58,6 +58,4 @@ steps:
     - sh:
         name: "Deploy to ECS"
         inputs:
-          command: |
-            scp -i ./KeyPair-e21d.huawei.pem -o StrictHostKeyChecking=no -r build/* ${whitepapers_instance_user}@${whitepapers_instance_ip}:/root/whitepapers/salesman
-            ssh -i ./KeyPair-e21d.huawei.pem -o StrictHostKeyChecking=no ${whitepapers_instance_user}@${whitepapers_instance_ip} "cd /root/whitepapers/salesman && npm install  && kill -9 $(lsof -t -i:5001 2>/dev/null) || true && nohup ./node_modules/vite/bin/vite.js preview --port 5001 > /dev/null 2>&1 &"
+          command: ./deploy.sh
