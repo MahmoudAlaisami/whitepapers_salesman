@@ -5,7 +5,7 @@ steps:
         name: "Checkout Code"
         inputs:
           scm: "codehub"
-          url: "git@repo.codearts.tr-west-1.huaweicloud.com:b138437b32454cd381f1532e7d3a0058/services/base-service.git"
+          url: "git@repo.codearts.tr-west-1.huaweicloud.com:b138437b32454cd381f1532e7d3a0058/ui/salesman.git"
           branch: "alpha"
           lfs: false
           submodule: false
