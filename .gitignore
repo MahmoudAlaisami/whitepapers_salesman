@@ -5,13 +5,12 @@
 /.pnp
 .pnp.js
 package-lock.json
+build/dist
+build/node_modules
 dist
 
 # testing
 /coverage
-
-# production
-/build
 
 # misc
 .DS_Store
