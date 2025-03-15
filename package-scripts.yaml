@@ -1,0 +1,15 @@
+scripts:
+  # Development
+  start: vite
+  dev: vite
+  
+  # Build and preview
+  build: tsc && vite build
+  serve: vite preview
+  preview: vite preview
+  
+  # Testing and linting
+  lint: eslint .
+  test:
+    default: vitest
+    coverage: vitest run --coverage --watch=false 

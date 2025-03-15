@@ -1,1 +1,0 @@
-export const adminName = "admin" // process.env.ADMIN || ""

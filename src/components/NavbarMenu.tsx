@@ -3,7 +3,7 @@ import styles from "../styles/navbar.module.css";
 import { MenuOutlined } from "@ant-design/icons";
 import { ConfigProvider, Popover, Button } from "antd";
 import { logout } from "../utils/service";
-import { useAuth } from "utils/AuthProvider";
+import { useAuth } from "@/utils/AuthProvider";
 import { useNavigate } from "react-router-dom";
 
 const NavbarMenu = () => {

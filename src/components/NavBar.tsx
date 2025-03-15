@@ -2,8 +2,8 @@ import React from "react";
 import styles from "../styles/navbar.module.css";
 import { Link } from "react-router-dom";
 import NavbarMenu from "./NavbarMenu";
-import { useAuth } from "utils/AuthProvider";
-import { adminName } from "config/credentials";
+import { useAuth } from "@/utils/AuthProvider";
+import { adminName } from "@/config/credentials";
 import { Button } from "antd";
 import { useNavigate } from "react-router-dom";
 

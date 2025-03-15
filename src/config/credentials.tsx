@@ -1,0 +1,1 @@
+export const adminName = import.meta.env.ADMIN

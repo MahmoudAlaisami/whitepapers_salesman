@@ -1,6 +1,5 @@
 import errorHandler from "./errorHandler";
-const URL = process.env.NODE_ENV == "development" ? process.env.URL : process.env.SERVER_URL
-
+const URL = import.meta.env.VITE_SERVER_URL
 
 export const getUserData = (navigate) => {
   const user = JSON.parse(localStorage.getItem("user"));

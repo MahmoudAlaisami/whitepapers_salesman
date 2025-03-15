@@ -1,7 +1,7 @@
 import React from "react";
 import styles from "./styles/App.module.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { AuthProvider } from "./utils/AuthProvider";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { AuthProvider } from "@/utils/AuthProvider";
 import ProtectedRoutes from "./utils/ProtectedRoutes";
 import Landing from "./pages/Landing";
 import Login from "./pages/Login";
@@ -16,7 +16,7 @@ import NewSalesman from "./pages/NewSalesman";
 function App() {
   return (
     <div className={styles.container}>
-      <BrowserRouter>
+      <Router>
         <AuthProvider>
             <Routes>
               <Route element={<Landing />} path="/" />
@@ -33,7 +33,7 @@ function App() {
               </Route>
             </Routes>
         </AuthProvider>
-      </BrowserRouter>
+      </Router>
     </div>
   );
 }
