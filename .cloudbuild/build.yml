@@ -58,4 +58,4 @@ steps:
     - sh:
         name: "Deploy to ECS"
         inputs:
-          command: ./deploy.sh
+          command: ./cloudbuild/deploy.sh
