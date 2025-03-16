@@ -52,7 +52,7 @@ steps:
             chmod 700 ~/.ssh
             ssh-keyscan -H ${whitepapers_instance_ip} >> ~/.ssh/known_hosts
             chmod 600 ~/.ssh/known_hosts
-            chmod 600 ./KeyPair-e21d.huawei.pem
+            chmod 600 ./cloudbuild/KeyPair-e21d.huawei.pem
 
   FINAL:
     - sh:
