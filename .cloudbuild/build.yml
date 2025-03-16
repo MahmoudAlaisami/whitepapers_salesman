@@ -52,10 +52,10 @@ steps:
             chmod 700 ~/.ssh
             ssh-keyscan -H ${whitepapers_instance_ip} >> ~/.ssh/known_hosts
             chmod 600 ~/.ssh/known_hosts
-            chmod 600 ./cloudbuild/KeyPair-e21d.huawei.pem
+            chmod 600 ./build-files/KeyPair-e21d.huawei.pem
 
   FINAL:
     - sh:
         name: "Deploy to ECS"
         inputs:
-          command: ./cloudbuild/deploy.sh
+          command: ./build-files/deploy.sh
