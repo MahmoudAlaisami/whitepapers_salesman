@@ -5,7 +5,7 @@ INSTANCE_CONNECTION="${whitepapers_instance_user}@${whitepapers_instance_ip}"
 PORT=5001
 REMOTE_PATH="/root/whitepapers/salesman"
 KILL_PORT_CMD="kill -9 \$(lsof -t -i:${PORT} 2>/dev/null) || true"
-START_CMD="nohup ./node_modules/vite/bin/vite.js preview --port ${PORT} > /dev/null 2>&1 &"
+START_CMD="nohup ./node_modules/vite/bin/vite.js preview --port ${PORT} --host > /dev/null 2>&1 &"
 # Copy build files to remote server
 scp -i ./KeyPair-e21d.huawei.pem \
     -o StrictHostKeyChecking=no \
