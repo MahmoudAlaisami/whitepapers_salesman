@@ -1,0 +1,86 @@
+version: "3.0"
+
+envs:
+  - condition: ${BRANCH} == 'alpha'
+    resource:
+      type: "docker"
+      arch: "x86"
+      class: "2U8G"
+
+steps:
+  PRE_BUILD:
+    - checkout:
+        name: "Checkout Code"
+        inputs:
+          scm: "codehub"
+          url: "git@repo.codearts.tr-west-1.huaweicloud.com:b138437b32454cd381f1532e7d3a0058/ui/salesman.git"
+          branch: ${BRANCH}
+          lfs: false
+          submodule: false
+
+  BUILD:
+    - sh:
+        name: "Setup Node.js Environment"
+        inputs:
+          command: |
+            curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.3/install.sh | bash
+            export NVM_DIR="$HOME/.nvm"
+            [ -s "$NVM_DIR/nvm.sh" ] && source "$NVM_DIR/nvm.sh"
+            nvm install 22
+            nvm use 22
+            node --version
+
+    - sh:
+        name: "Build and Package"
+        inputs:
+          command: |
+            export NVM_DIR="$HOME/.nvm"
+            [ -s "$NVM_DIR/nvm.sh" ] && source "$NVM_DIR/nvm.sh"
+            npm install
+            npm run build
+            cd build && zip -r ../salesman-${BUILD_NUMBER}.zip ./*
+
+    - sh:
+        name: "Upload to Release Repository"
+        inputs:
+          command: |
+            # Upload to Generic repository using curl
+            curl -X PUT \
+              -H "Authorization: Basic ${ARTIFACT_CREDENTIAL}" \
+              -T salesman-${BUILD_NUMBER}.zip \
+              "${ARTIFACT_URL}/generic-local/salesman/releases/${BRANCH}/salesman-${BUILD_NUMBER}.zip"
+
+  DEPLOY:
+    - sh:
+        name: "Download and Deploy"
+        inputs:
+          command: |
+            # Download artifact
+            curl -H "Authorization: Basic ${ARTIFACT_CREDENTIAL}" \
+              -O "${ARTIFACT_URL}/generic-local/salesman/releases/${BRANCH}/salesman-${BUILD_NUMBER}.zip"
+            
+            unzip salesman-${BUILD_NUMBER}.zip -d ./build
+            chmod +x build-files/deploy.sh
+            ./build-files/deploy.sh
+
+buildflows:
+  - name: "Build and Deploy Flow"
+    condition: ${BRANCH} == 'alpha'
+    steps:
+      - PRE_BUILD
+      - BUILD
+      - DEPLOY
+
+notifications:
+  - type: "email"
+    name: "Build Status"
+    condition: always()
+    receivers:
+      - "${NOTIFY_EMAIL}"
+    template:
+      subject: "Build ${BUILD_NUMBER} - ${BUILD_STATUS}"
+      content: |
+        Build Number: ${BUILD_NUMBER}
+        Branch: ${BRANCH}
+        Status: ${BUILD_STATUS}
+        Artifact: salesman-${BUILD_NUMBER}.zip
