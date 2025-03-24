@@ -1,5 +1,7 @@
 import errorHandler from "./errorHandler";
-const URL = import.meta.env.VITE_SERVER_URL
+import { VITE_SERVER_URL } from "@/config/credentials";
+
+const URL = VITE_SERVER_URL//import.meta.env.VITE_SERVER_URL
 
 export const getUserData = (navigate) => {
   const user = JSON.parse(localStorage.getItem("user"));
@@ -102,7 +104,7 @@ export const editSalesman = async (newSalesman, id, navigate) => {
     body: JSON.stringify(newSalesman),
   });
   const data = await response.json();
-  errorHandler(data, navigate);
+  // errorHandler(data, navigate);
   return data;
 };
 

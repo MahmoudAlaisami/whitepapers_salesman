@@ -1,10 +1,9 @@
 import React from "react";
 import { Button, Form, Input } from "antd";
-import { ArrowLeftOutlined } from '@ant-design/icons'
 import { login } from "../utils/service";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../utils/AuthProvider";
-import { adminName } from  "../config/credentials";
+// import { adminName } from  "../config/credentials";
 import styles from "../styles/pages.login.module.css";
 
 const Login = () => {
@@ -25,9 +24,12 @@ const Login = () => {
     }
 
     // if valid
+    console.log("Successful login. Updating user state...");
     updateUser(response.data);
-    if(response.data.username === adminName) return navigate("/admin")
-    navigate("/home");
+    // if valid
+    // updateUser(response.data);
+    // if(response.data.username === adminName) return navigate("/admin")
+    // navigate("/home");
   };
 
   const handleGoBack = () => {

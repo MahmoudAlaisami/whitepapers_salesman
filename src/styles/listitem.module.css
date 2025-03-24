@@ -2,7 +2,7 @@
   min-height: 71vh;
   max-height: 80vh;
   max-width: 100%;
-  margin-top: 5vh;
+  /* margin-top: 5vh; */
   margin-left: 2vw;
   overflow-y: auto;
   scrollbar-color: #162336 #325765 ;
@@ -19,20 +19,19 @@
 }
 
 .innerContainer {
-  height: 40px;
+  /* height: 40px;
   margin: 1vh;
   margin-bottom: 3vh;
   padding: 2px;
   margin-top: 3vh;
   cursor: pointer;
 
-  /* border: 1px solid rgba(0, 0, 0, 0.589); */
   box-shadow: 2px 2px 5px #162336;
   box-shadow: 1px 1px 5px #fff;
   box-shadow: 1px 1px 5px 2px #ffffff9f;
 
   background-color: rgb(180, 230, 213);
-  background-color: #162336;
+  background-color: #162336; */
 }
 
 .innerContainer div {
@@ -71,9 +70,9 @@
 }
 
 .selectedCreditor {
-  box-shadow: 1px 1px 3px #cc171d;
   box-shadow: 1px 1px 3px #f4d32c;
   box-shadow: 1px 1px 5px 2px #f4d32cc8;
+  box-shadow: 1px 1px 5px 3px #cc171d;
 }
 
 .noCreditorsContainer {

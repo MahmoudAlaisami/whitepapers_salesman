@@ -12,7 +12,8 @@
 
 
 .app {
-  height: auto;
+  /* height: auto; */
+  height: 90%;
   width: 75vw;
   margin: auto;
   padding: 0;
@@ -20,7 +21,8 @@
   flex-direction: row;
   justify-content: flex-start;
   box-shadow: 10px 10px 25px 8px rgba(0,0,0,0.17);
-  border-radius: 20px;
+  /* border-radius: 20px; */
+  border-radius: 10px;
   overflow: hidden;
 
 }
@@ -38,31 +40,54 @@
 .list {
   width: 25vw;
   width: 33%;
-  min-height: 80vh;
-  max-height: 93.5vh;
+  /* min-height: 80vh; */
+  min-height: 100%;
+  max-height: 100%;
   margin-top: auto;
   margin-bottom: auto;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
+  margin-top: 5vh;
 
   background-color: #4d818c;
+  background-color: #aaa;
   background-color: #fff;
 }
 
 .view {
   width: 50vw;
   width: 67%;
-  min-height: 80vh;
-  max-height: 93.5vh;
+  /* min-height: 80vh;
+  max-height: 93.5vh; */
+  min-height: 100%;
+  max-height: 100%;
   margin-top: auto;
   margin-bottom: auto;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
+  margin-top: 5vh;
 
   background-color: #4d818c;
   background-color: #fff;
+}
+
+.editSalesmanModal {
+  align-items: center;
+  align-content: center;
+  justify-content: center;
+  margin-left: 5vw;
+  margin-right: 5vw;
+}
+
+.editSalesmanText {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 2vh;
+  font-weight: bold;
+  font-size: 16px;
+  color: var(--color-iii);
 }
 
 @media (max-width: 750px) {

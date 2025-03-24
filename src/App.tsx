@@ -11,7 +11,7 @@ import Profile from "./pages/Profile";
 import NewCreditor from "./pages/NewCreditor";
 import ProtectedAdminRoutes from "./utils/ProtectedAdminRoutes";
 import AdminHome from "./pages/AdminHome";
-import NewSalesman from "./pages/NewSalesman";
+// import NewSalesman from "./pages/NewSalesman";
 
 function App() {
   return (
@@ -28,7 +28,7 @@ function App() {
                 <Route element={<Profile />} path="profile" />
                 <Route element={<ProtectedAdminRoutes />}>
                   <Route element={<AdminHome />} path="admin" />
-                  <Route element={<NewSalesman />} path="add_new_salesman" />
+                  {/* <Route element={<NewSalesman />} path="add_new_salesman" /> */}
                 </Route>
               </Route>
             </Routes>

@@ -1,5 +1,5 @@
 import React, { useState, forwardRef, useImperativeHandle } from "react";
-import { Form, Input, Select, Button, message } from "antd";
+import { Form, Input, Select, Button, message, DatePicker } from "antd";
 import { CheckOutlined } from "@ant-design/icons";
 import styles from "../styles/form.module.css";
 
@@ -11,7 +11,8 @@ const CustomForm = forwardRef(({
   fieldsToOmit = [],
   isLoading = false,
   isEditable = false,
-  isSubmittable = false
+  isSubmittable = false,
+  footerLeftMargin = 0
 }, ref) => {
   const [editable, setEditable] = useState(isEditable ? false : true);
   const [form] = Form.useForm();
@@ -34,6 +35,7 @@ const CustomForm = forwardRef(({
 
   const handleFormSubmit = (values) => {
     if(!editable) return message.warning("edit the form first");
+    console.log('.... form values',values);
     onSubmit(values);
   }
 
@@ -54,7 +56,7 @@ const CustomForm = forwardRef(({
       name="salesmanForm"
       labelCol={{ span: 8 }}
       wrapperCol={{ span: 16 }}
-      style={{ maxWidth: 600 }}
+      style={{ maxWidth: 500, margin: "0 auto" }}
       initialValues={initialValues}
       onFinish={handleFormSubmit}
       onFinishFailed={handleFormSubmitFailed}
@@ -135,13 +137,19 @@ const CustomForm = forwardRef(({
           name="age"
           rules={[
             {
-              pattern: /^[0-9]*$/,
-              message: "Please enter numbers only!",
-            },
+              validator: (_, value) => {
+                if (!value) return Promise.reject('Age is required'); // Adjust if optional
+                if (isNaN(value)) return Promise.reject('Age must be a valid number');
+                if (value < 0) return Promise.reject('Age cannot be negative');
+                return Promise.resolve();
+              }
+            }
           ]}
         >
           {editable ?
-          <Input className={styles.formInput} /> :
+          // <Input className={styles.formInput} /> :
+          // @TODO: fix initial values for datepicker
+          <DatePicker /> :
           <span className={styles.formSpan}>{initialValues.age}</span>}
         </Form.Item>
       )}
@@ -149,7 +157,7 @@ const CustomForm = forwardRef(({
       {!fieldsToOmit.includes("gender") && (
         <Form.Item name="gender" label={<span className={styles.label}>Gender</span>}>
           {editable ?
-          <Select placeholder="Select gender">
+          <Select placeholder="Select gender" className={`${styles.formInput} ${styles.select}`}>
             <Option value="male">Male</Option>
             <Option value="female">Female</Option>
           </Select> :
@@ -165,7 +173,8 @@ const CustomForm = forwardRef(({
         </Form.Item>
       )}
 
-      <Form.Item wrapperCol={{ offset: 8, span: 16 }}>
+      <Form.Item
+        wrapperCol={{ offset: footerLeftMargin, span: 16 }} style={{}}>
         {isEditable && !editable && (
           <Button style={{ marginRight: 8 }} type="primary" onClick={handleEditClick}>
             Edit
