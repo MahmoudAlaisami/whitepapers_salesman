@@ -87,7 +87,6 @@ export const createSalesman = async (newSalesman, navigate) => {
     body: JSON.stringify(newSalesman),
   });
   const data = await response.json();
-  errorHandler(data, navigate);
   return data;
 };
 
@@ -104,7 +103,6 @@ export const editSalesman = async (newSalesman, id, navigate) => {
     body: JSON.stringify(newSalesman),
   });
   const data = await response.json();
-  // errorHandler(data, navigate);
   return data;
 };
 

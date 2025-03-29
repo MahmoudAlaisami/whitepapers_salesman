@@ -8,24 +8,24 @@ import styles from "../styles/pages.form.module.css";
 
 const NewSalesman = ({ onSuccess, footerLeftMargin }) => {
   const [isLoading, setIsLoading] = useState(false);
+  const [messageApi, contextHolder] = message.useMessage();
   const navigate = useNavigate();
 
   const handleFormSubmit = async (values) => {
     setIsLoading(true);
-    const hideLoading = message.loading("Creating salesman...", 0);
+    const hideLoading = messageApi.loading("Creating salesman...", 0);
 
     try {
       const formattedValues = formatFormValues(values);
       const response = await createSalesman(formattedValues, navigate);
-      if (response.success) {
-        message.success("Salesman created successfully!");
-        onSuccess();
-      } else {
-        message.error(response.message || "Failed to create salesman.");
+      if (!response.success) {
+        return messageApi.error(response.message || "Failed to create salesman.");
       }
+      messageApi.success("Salesman created successfully!");
+      onSuccess();
     } catch (error) {
       console.error("Error creating salesman:", error);
-      message.error("An error occurred while creating the salesman.");
+      messageApi.error("An error occurred while creating the salesman.");
     } finally {
       hideLoading();
       setIsLoading(false);
@@ -34,6 +34,7 @@ const NewSalesman = ({ onSuccess, footerLeftMargin }) => {
 
   return (
     <div className={styles.container}>
+      {contextHolder}
       <div className={styles.formContainer}>
         <AntdConfig>
           <CustomForm

@@ -9,7 +9,6 @@ export const AuthProvider = ({ children }) => {
   const [adminState, setAdminState] = useState(false);
   const [isUserLoading, setISUserLoading] = useState(true);
   const [isLoading, setIsLoading] = useState(false);
-  console.log('.... adminName',adminName);
 
   useEffect(() => {
     setISUserLoading(true);
@@ -30,23 +29,22 @@ export const AuthProvider = ({ children }) => {
   };
 
   const updateUser = (_user) => {
-    console.log("Auth_User: updating", _user);
+    // console.log("Auth_User: updating", _user);
     localStorage.setItem("user", JSON.stringify(_user));
     setUser(_user);
     console.log("Auth_User: updated", user);
   };
   useEffect(() => {
-    console.log("Auth_User: state", user); // Logs the updated value
+    // console.log("Auth_User: state", user); // Logs the updated value
     if (user) {
-      console.log('.... adminState',{username: user.username}, adminName);
       if(user.username === adminName) {
-        console.log('.... adminadminadmin',);
         return navigate("/admin");
       };
       navigate("/home");
     }
   }, [user]);
 
+  // @TODO: global is loading is not used in the application
   const updateIsLoading = (newstate) => {
     console.log("Auth_State: new state: ", newstate);
     setIsLoading(newstate);
