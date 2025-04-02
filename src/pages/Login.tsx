@@ -3,7 +3,6 @@ import { Button, Form, Input, message } from "antd";
 import { login } from "../utils/service";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../utils/AuthProvider";
-// import { adminName } from  "../config/credentials";
 import styles from "../styles/pages.login.module.css";
 
 const Login = () => {
@@ -14,22 +13,14 @@ const Login = () => {
 
   const onLogin = async ({ username, password }) => {
     // console.log(".... onLogin", username, password);
-
     const response = await login({ username, password, messageApi });
-    // errorHandler(response, navigate, messageApi)
     if (!response.success) {
-      form.resetFields();
-      return //messageApi.error(`${response.message}!\nPlease Try Again.`);
+      return form.resetFields();
     }
 
     // if valid
-    messageApi.info(`..!\nPlease Try Again.`);
     console.log("Successful login. Updating user state...");
     updateUser(response.data);
-    // if valid
-    // updateUser(response.data);
-    // if(response.data.username === adminName) return navigate("/admin")
-    // navigate("/home");
   };
 
   const handleGoBack = () => {
