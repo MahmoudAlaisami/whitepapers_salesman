@@ -1,5 +1,5 @@
 export interface ISalesman {
-  _id: string;
+  _id?: string;
   username: string;
   password?: string;
   firstName:  string;
@@ -7,11 +7,16 @@ export interface ISalesman {
   email?:     string;
   phone?:     string;
   age?:       number;
-  gender?:    "male" | "female";
+  birthDate: Date;
+  gender?:    "male" | "female" | "";
   address?:   string;
-  createdAt: Date;
+  createdAt?: Date;
   updatedAt?: Date;
   is_deleted?: boolean;
   token?: string;
   loggedInAt?: Date;
+}
+
+export interface ICreditor extends ISalesman {
+  salesman_id: string;
 }

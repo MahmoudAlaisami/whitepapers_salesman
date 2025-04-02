@@ -2,16 +2,13 @@ import React from "react";
 import styles from "./styles/App.module.css";
 import { HashRouter as Router, Routes, Route } from "react-router-dom";
 import { AuthProvider } from "@/utils/AuthProvider";
-import ProtectedRoutes from "./utils/ProtectedRoutes";
+import {ProtectedRoutes, ProtectedAdminRoutes, Authredirect} from "./utils/ProtectedRoutes";
 import Landing from "./pages/Landing";
 import Login from "./pages/Login";
 import Home from "./pages/Home";
 import Dashboard from "./pages/Dashboard";
 import Profile from "./pages/Profile";
-import NewCreditor from "./pages/NewCreditor";
-import ProtectedAdminRoutes from "./utils/ProtectedAdminRoutes";
 import AdminHome from "./pages/AdminHome";
-// import NewSalesman from "./pages/NewSalesman";
 
 function App() {
   return (
@@ -20,15 +17,18 @@ function App() {
         <AuthProvider>
             <Routes>
               <Route element={<Landing />} path="/" />
-              <Route element={<Login />} path="/login" />
+
+              <Route element={<Authredirect/>}>
+                <Route element={<Login />} path="/login" />
+              </Route>
+
               <Route element={<ProtectedRoutes />}>
                 <Route element={<Home />} path="home" />
                 <Route element={<Dashboard />} path="sales" />
-                <Route element={<NewCreditor />} path="add_new_creditor" />
                 <Route element={<Profile />} path="profile" />
+
                 <Route element={<ProtectedAdminRoutes />}>
                   <Route element={<AdminHome />} path="admin" />
-                  {/* <Route element={<NewSalesman />} path="add_new_salesman" /> */}
                 </Route>
               </Route>
             </Routes>

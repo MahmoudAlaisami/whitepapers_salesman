@@ -1,5 +1,5 @@
 import React from "react";
-import { Button, Form, Input } from "antd";
+import { Button, Form, Input, message } from "antd";
 import { login } from "../utils/service";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../utils/AuthProvider";
@@ -7,23 +7,23 @@ import { useAuth } from "../utils/AuthProvider";
 import styles from "../styles/pages.login.module.css";
 
 const Login = () => {
+  const [messageApi, contextHolder] = message.useMessage();
   const { updateUser } = useAuth();
   const [form] = Form.useForm();
   const navigate = useNavigate();
 
   const onLogin = async ({ username, password }) => {
     // console.log(".... onLogin", username, password);
-    if (!username || !password) {
-      return alert("Please enter both username and password");
-    }
 
-    const response = await login({ username, password });
+    const response = await login({ username, password, messageApi });
+    // errorHandler(response, navigate, messageApi)
     if (!response.success) {
       form.resetFields();
-      return alert(`${response.message}!\nPlease Try Again.`);
+      return //messageApi.error(`${response.message}!\nPlease Try Again.`);
     }
 
     // if valid
+    messageApi.info(`..!\nPlease Try Again.`);
     console.log("Successful login. Updating user state...");
     updateUser(response.data);
     // if valid
@@ -38,6 +38,7 @@ const Login = () => {
 
   return (
     <div className={styles.container}>
+      {contextHolder}
       <Button className={styles.backButton} onClick={handleGoBack}>
         <img className={styles.backIcon} src="backIcon.png"/>
       </Button>
@@ -57,7 +58,7 @@ const Login = () => {
           <Form.Item
             label="Username"
             name="username"
-            rules={[{ required: false, message: "Please input your username!" }]}
+            rules={[{ required: true, message: "Please input your username!" }]}
             className={styles.formItem}
           >
             <Input />
@@ -65,7 +66,7 @@ const Login = () => {
           <Form.Item
             label="Password"
             name="password"
-            rules={[{ required: false, message: "Please input your password!" }]}
+            rules={[{ required: true, message: "Please input your password!" }]}
             className={styles.formItem}
           >
             <Input.Password />

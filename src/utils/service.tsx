@@ -9,7 +9,7 @@ export const getUserData = (navigate) => {
   return user;
 };
 
-export const login = async ({ username, password }) => {
+export const login = async ({ username, password, messageApi }) => {
   const response = await fetch(URL + "/login", {
     method: "POST",
     headers: {
@@ -20,6 +20,7 @@ export const login = async ({ username, password }) => {
   });
 
   const data = await response.json();
+  errorHandler(data, "", messageApi)
   console.log(".... login data", data);
   return data;
 };
@@ -54,7 +55,7 @@ export const createCreditor = async (newCred, navigate) => {
   });
 
   const data = await response.json();
-  errorHandler(data, navigate);
+  // errorHandler(data, navigate);
   return data;
 };
 
@@ -72,6 +73,22 @@ export const getSalesmen = async (navigate) => {
   const data = await response.json();
   errorHandler(data, navigate);
   // console.log('.... salesmen get service',data);
+  return data;
+};
+
+export const editSalesmanProfile = async (newSalesman, navigate) => {
+  console.log(".... newSalesman service", JSON.stringify(newSalesman));
+  const { token } = getUserData(navigate);
+  const response = await fetch(URL + "/api/profile", {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+      "access-control-allow-origin": "*",
+      authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(newSalesman),
+  });
+  const data = await response.json();
   return data;
 };
 
@@ -134,3 +151,6 @@ export const logout = async (id) => {
   const data = await response.json();
   return data;
 };
+
+
+export const editCreditor = () => {}

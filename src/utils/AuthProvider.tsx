@@ -6,9 +6,9 @@ const AuthContext = createContext();
 export const AuthProvider = ({ children }) => {
   const navigate = useNavigate();
   const [user, setUser] = useState(null);
-  const [adminState, setAdminState] = useState(false);
-  const [isUserLoading, setISUserLoading] = useState(true);
-  const [isLoading, setIsLoading] = useState(false);
+  const [adminState, setAdminState] = useState<boolean>(false);
+  const [isUserLoading, setISUserLoading] = useState<boolean>(true);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
 
   useEffect(() => {
     setISUserLoading(true);
@@ -30,7 +30,7 @@ export const AuthProvider = ({ children }) => {
 
   const updateUser = (_user) => {
     // console.log("Auth_User: updating", _user);
-    localStorage.setItem("user", JSON.stringify(_user));
+    if(_user) localStorage.setItem("user", JSON.stringify(_user));
     setUser(_user);
     console.log("Auth_User: updated", user);
   };
