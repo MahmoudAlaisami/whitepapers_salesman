@@ -12,7 +12,7 @@ const Login = () => {
   const navigate = useNavigate();
 
   const onLogin = async ({ username, password }) => {
-    // console.log(".... onLogin", username, password);
+    console.log(".... onLogin", username, password);
     const response = await login({ username, password, messageApi });
     if (!response.success) {
       return form.resetFields();
@@ -31,45 +31,54 @@ const Login = () => {
     <div className={styles.container}>
       {contextHolder}
       <Button className={styles.backButton} onClick={handleGoBack}>
-        <img className={styles.backIcon} src="backIcon.png"/>
+        <img className={styles.backIcon} src="backIcon-2.png"/>
       </Button>
       <div className={styles.formContainer}>
-        <div className={styles.welcome}>Welcome Back!</div>
-        <Form
-          form={form}
-          name="basic"
-          labelCol={{ span: 8 }}
-          wrapperCol={{ span: 16 }}
-          className={styles.form}
-          initialValues={{ remember: true }}
-          onFinish={onLogin}
-          onFinishFailed={() => {}}
-          autoComplete="off"
-        >
-          <Form.Item
-            label="Username"
-            name="username"
-            rules={[{ required: true, message: "Please input your username!" }]}
-            className={styles.formItem}
+        <div className={styles.formInnerContainer}>
+          <img src="./logo.jpg" alt="WhitePapers Logo" className={styles.logo}/>
+          <div className={styles.welcome}>Welcome Back!</div>
+          <div className={styles.line}></div>
+          <Form
+            form={form}
+            name="basic"
+            // labelCol={{ span: 8 }}
+            wrapperCol={{ span: 100 }}
+            className={styles.form}
+            initialValues={{ remember: true }}
+            onFinish={onLogin}
+            onFinishFailed={() => {}}
+            autoComplete="off"
+            layout="vertical"
+            requiredMark={false}
           >
-            <Input />
-          </Form.Item>
-          <Form.Item
-            label="Password"
-            name="password"
-            rules={[{ required: true, message: "Please input your password!" }]}
-            className={styles.formItem}
-          >
-            <Input.Password />
-          </Form.Item>
+            <Form.Item
+              // label={<span style={{fontSize:'12px'}}>Username</span>}
+              name="username"
+              rules={[{ required: true, message: "Please input your username!" }]}
+              className={styles.formItem}
+            >
+              <div className={styles.label}>Username</div>
+              <Input placeholder="Username"/>
+            </Form.Item>
+            <Form.Item
+              // label="Password"
+              name="password"
+              rules={[{ required: true, message: "Please input your password!" }]}
+              className={styles.formItem}
+            >
+              <div className={styles.label}>Password</div>
+              <Input.Password placeholder="Password"/>
+            </Form.Item>
 
-          <Form.Item wrapperCol={{ offset: 8, span: 16 }}>
-            <Button type="primary" htmlType="submit">
-              Submit
-            </Button>
-          </Form.Item>
-        </Form>
-      </div>
+            <Form.Item /*wrapperCol={{  span: 16 }}*/ className={styles.formItem}>
+              <Button type="primary" htmlType="submit">
+                Submit
+              </Button>
+            </Form.Item>
+          </Form>
+        </div>
+        <img src="./login-3.png" alt="WhitePapers Logo"className={styles.loginImage}/>
+        </div>
     </div>
   );
 };

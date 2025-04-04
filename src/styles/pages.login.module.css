@@ -1,78 +1,139 @@
-/* login.module.css */
 .container {
   display: flex;
-  flex-direction: row;
+  flex-direction: row-reverse;
   justify-content: center;
   align-items: center;
   height: 100vh;
-  /* background-color: lightblue; */
-  background: url('../../public/login2.png');
-  /* background-repeat: repeat; */
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-position: center;
-  /* background:-moz-linear-gradient(rgb(46, 46, 202), rgb(98, 188, 218)); */
-  /* background-size: 20px; */
+  background: radial-gradient(rgb(71, 124, 136) 25%, #94b5bc 100%);
 }
 
 .formContainer {
   display: flex;
-  flex-direction: column;
-  justify-content: space-evenly;
-  align-items: center;
   background: #fff;
-  border: 1px solid #ccc;
+  /* border: 1px solid #ccc; */
   border-radius: 14px;
-  /* box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); */
-  box-shadow: 0 0 10px rgb(228, 228, 228, 0.4);
-  height: 50%;
-  min-height: 260px;
-  width: 25%;
-  min-width: 350px;
-  max-width: 440px;
+  /* box-shadow: 0 0 10px rgba(228, 228, 228, 0.4); */
+  height: 70%;
+  width: 70%;
+  max-width: 900px;
+  overflow: hidden;
+}
+
+.loginImage {
+  /* width: 50%; */
+  /* height: 100%; */
+  width: 49%;
+  height: 97%;
+  margin: 1% 1% 1% 0%;
+  border-radius: 6px;
+  justify-self: flex-start;
+  align-self: flex-start;
+  /* object-fit: cover; */
+}
+
+.formInnerContainer {
+  display: flex;
+  flex-direction: column;
+  /* justify-content: center; */
+  /* align-items: center; */
+  width: 50%;
+  padding: 40px;
+  /* background-color: rgb(203, 213, 218); */
+}
+
+.logo {
+  /* width: 10vw; */
+  width: 80%;
+  height: auto;
+  margin-top: 6vh;
+  margin-bottom: 3vh;
 }
 
 .welcome {
-  font-size: xx-large;
-  /* font-weight: bold; */
+  font-size: 18px;
+  font-weight: bold;
   color: var(--color-iii);
+  margin-bottom: 4vh;
+}
+
+.line {
+  height: 1px;
+  width: 80%;
+  background-color: #ccc;
+  margin-bottom: 6vh;
 }
 
 .form {
+  width: 80%;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  vertical-align: middle;
+  align-items: center;
 }
 
 .formItem {
-  margin-bottom: 16px;
-  position: relative;
-  right: 15px;
+  width: 100%;
+  margin-bottom: 20px;
 }
 
-.imageContainer {
-  height: 50%;
-  width: 320px;
-  border-radius: 0 8px 8px 0;
-  align-items: end;
+.form button {
+  width: 100%;
+  margin-top: 10px;
+  background-color: var(--color-ii);
 }
 
-.image {
-  height: 100%;
-  width: 95%;
-  border-radius: 0 8px 8px 0;
+.form button:hover {
+  color: var(--color-iv) !important;
+  background-color: var(--color-iii) !important;
+  transform: scale(1.02);
 }
 
 .backButton {
   position: absolute;
   top: 20px;
   left: 20px;
-  height: 22px;
-  width: 22px;
+  height: 40px;
+  width: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.3);
+  /* background-color: var(--color-i); */
+  border-radius: 50%;
+  border: none;
+}
+
+.backButton:hover {
+  background: rgba(255, 255, 255, 0.5);
 }
 
 .backIcon {
   height: 22px;
-  width: 25px;
+  width: 22px;
+}
+
+.ant-input,
+.ant-input-password {
+  padding: 10px !important;
+  border-radius: 4px !important;
+}
+
+.ant-input-password .ant-input {
+  padding: 4px 10px !important;
+}
+
+.ant-form-item-label, .ant-col, .ant-form-vertical {
+  padding-bottom: 0 !important;
+}
+.ant-form-item-label {
+  margin: 0px !important; /* or reduce to something like 2px */
+  padding: 0 !important;
+}
+
+.label {
+  font-family: "Roboto", "Helvetica Neue", "Helvetica", "Arial", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.65);
+  /* color: var(--color-ii); */
+  /* margin-bottom: 2px; */
 }
