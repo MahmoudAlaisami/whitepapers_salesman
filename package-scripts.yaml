@@ -3,8 +3,11 @@ scripts:
   start: vite
   dev: vite
   
+  tar:
+    script: tar -czf build/dist.tar.gz -C build/dist . && rm -rf build/dist
   # Build and preview
-  build: vite build
+  build:
+    script: vite build && nps tar
   serve: vite preview --port 5001
   preview: vite preview --port 5001
   
