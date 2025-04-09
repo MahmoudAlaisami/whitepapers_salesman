@@ -63,6 +63,11 @@
   transform: translateY(2px);
 }
 
+.active {
+  color: #f4d32c !important;
+  font-size: larger;
+}
+
 .menu {
   color: #fff;
 }

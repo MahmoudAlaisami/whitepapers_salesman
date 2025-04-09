@@ -10,25 +10,27 @@ const NavBar = () => {
   const { user } = useAuth();
   const location = useLocation();
 
+  const isActive = (path) => {
+    return location.pathname === path ? styles.active : "";
+  };
+
   return (
     <div className={styles.navbar}>
-      <img src="./logo-2.jpg" alt="WhitePapers Logo" />
+      <img src="./logo.jpg" alt="WhitePapers Logo" />
       <div>
           { user?.username == adminName && location.pathname !== "/" &&
             <ul>
               {/* ADMIN ROUTES */}
-              <Link to="/admin"><li>Salesmen</li></Link>
-              <Link to="/sales"><li>Sales</li></Link>
-              {/* <Link to="/add_new_creditor"><li>New Cred</li></Link> */}
+              <Link to="/admin"><li className={isActive("/admin")}>Salesmen</li></Link>
+              <Link to="/dashboard"><li className={isActive("/dashboard")}>Sales</li></Link>
             </ul>
           }
           { user !== null && user?.username !== adminName && location.pathname !== "/" &&
             <ul>
               {/* SALESMAN ROUTES */}
-              <Link to="/home"><li>Home</li></Link>
-              <Link to="/sales"><li>Sales</li></Link>
-              <Link to="/add_new_creditor"><li>Add New</li></Link>
-              <Link to="/profile"><li>My Profile</li></Link>
+              <Link to="/home"><li className={isActive("/home")}>Home</li></Link>
+              <Link to="/sales"><li className={isActive("/sales")}>Sales</li></Link>
+              <Link to="/profile"><li className={isActive("/profile")}>My Profile</li></Link>
             </ul>
           }
         { (user == null || location.pathname === "/") &&
