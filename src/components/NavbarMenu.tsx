@@ -4,11 +4,11 @@ import { MenuOutlined } from "@ant-design/icons";
 import { ConfigProvider, Popover, Button } from "antd";
 import { logout } from "../utils/service";
 import { useAuth } from "@/utils/AuthProvider";
-import { useNavigate } from "react-router-dom";
+// import { useNavigate } from "react-router-dom";
 
 const NavbarMenu = () => {
-  const { user } = useAuth();
-  const navigate = useNavigate();
+  const { user, updateUser } = useAuth();
+  // const navigate = useNavigate();
 
   const handleThemeSwitch = () => {
     console.log(".... theme switched");
@@ -16,8 +16,9 @@ const NavbarMenu = () => {
 
   const handleLogout = async () => {
     await logout(user._id);
-    navigate("/login")
     localStorage.removeItem("user");
+    updateUser()
+    // navigate("/login")
     console.log(".... logout");
   };
 

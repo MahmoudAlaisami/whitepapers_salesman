@@ -28,15 +28,20 @@ export const AuthProvider = ({ children }) => {
     return !!user;
   };
 
-  const updateUser = (_user) => {
-    // console.log("Auth_User: updating", _user);
+  const updateUser = async(_user) => {
+    console.log("Auth_User: updating", _user);
     if(_user) localStorage.setItem("user", JSON.stringify(_user));
     setUser(_user);
     console.log("Auth_User: updated", user);
   };
   useEffect(() => {
     // console.log("Auth_User: state", user); // Logs the updated value
+    if (user?.username === adminName) {
+      setAdminState(true);
+      console.log("Auth_Admin_2: true");
+    }
     if (user) {
+      console.log('.... ',user, adminState);
       if(user.username === adminName) {
         return navigate("/admin");
       };

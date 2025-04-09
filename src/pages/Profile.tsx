@@ -6,16 +6,18 @@ import CustomForm, { formatFormValues, emptyUser } from "../components/form";
 import { editSalesman, getUserData } from "../utils/service";
 import { useNavigate } from "react-router-dom";
 import styles from "../styles/pages.form.module.css";
+import { ISalesman } from "@/utils/types";
 
 // form reser fields?
 
 const Profile = () => {
   const [isLoading, setIsLoading] = useState(false);
-  const [salesman, setSalesman] = useState(emptyUser);
+  const [salesman, setSalesman] = useState<ISalesman>(emptyUser);
+  const [messageApi, contextHolder] = message.useMessage();
   const navigate = useNavigate();
 
   const fetchSalesman = async () => {
-    const salesman = await getUserData();
+    const salesman = await getUserData(navigate);
     console.log(".... get user data ... useeffect .. profile", salesman);
     setSalesman(salesman);
   };
@@ -27,21 +29,21 @@ const Profile = () => {
 
   const handleFormSubmit = async (values) => {
     setIsLoading(true);
-    const hideLoading = message.loading("Updating profile...", 0);
+    const hideLoading = messageApi.loading("Updating profile...", 0);
 
     try {
       const formattedValues = formatFormValues(values)
       console.log("Formatted Values:", formattedValues);
 
-      const response = await editSalesman(formattedValues, salesman?._id, navigate);
+      const response = await editSalesman(formattedValues, salesman?._id, navigate, messageApi);
       if (response.success) {
-        message.success("Salesman updated successfully!");
+        messageApi.success("Salesman updated successfully!");
       } else {
-        message.error(response.message || "Failed to update salesman.");
+        messageApi.error(response.message || "Failed to update salesman.");
       }
     } catch (error) {
       console.error("Error updating salesman:", error);
-      message.error("An error occurred while updating the salesman.");
+      messageApi.error("An error occurred while updating the salesman.");
     } finally {
       hideLoading();
       setIsLoading(false);
@@ -50,6 +52,7 @@ const Profile = () => {
 
   return (
     <div className={styles.container}>
+      {contextHolder}
       <NavBar />
       <div className={styles.innerContainer}>
         <div className={styles.body}>
@@ -61,6 +64,7 @@ const Profile = () => {
                 fieldsToOmit={["password"]}
                 isLoading={isLoading}
                 isEditable={true}
+                footerLeftMargin={8}
               />
             </AntdConfig>
           </div>

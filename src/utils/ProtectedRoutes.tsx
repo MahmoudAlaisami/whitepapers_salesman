@@ -13,7 +13,8 @@ export const ProtectedAdminRoutes = () => {
 
 export const Authredirect = () => {
   const {isAuthenticated, adminState} = useAuth();
-  return isAuthenticated() ? <Navigate to={adminState ? "/admin" : "/home"} replace/> : <Outlet />
+  // return isAuthenticated() ? <Navigate to={adminState ? "/admin" : "/home"} replace/> : <Outlet />
+  return isAuthenticated() ? <Outlet /> : <Outlet />
 }
 
 // export default ProtectedRoutes;

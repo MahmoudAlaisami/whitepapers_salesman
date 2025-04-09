@@ -25,7 +25,7 @@ export const login = async ({ username, password, messageApi }) => {
   return data;
 };
 
-export const getCreditors = async (navigate) => {
+export const getCreditors = async (navigate, message) => {
   const { token } = getUserData(navigate);
   const response = await fetch(URL + "/api/creditor", {
     method: "GET",
@@ -37,7 +37,7 @@ export const getCreditors = async (navigate) => {
   });
 
   const data = await response.json();
-  errorHandler(data, navigate);
+  errorHandler(data, navigate, message);
   return data;
 };
 
@@ -53,13 +53,14 @@ export const createCreditor = async (newCred, navigate) => {
     },
     body: JSON.stringify(newCred),
   });
-
+  console.log('.... 111',);
   const data = await response.json();
+  console.log('.... 111111',);
   // errorHandler(data, navigate);
   return data;
 };
 
-export const getSalesmen = async (navigate) => {
+export const getSalesmen = async (navigate, message) => {
   const { token } = getUserData(navigate);
   const response = await fetch(URL + "/api/salesman", {
     method: "GET",
@@ -71,7 +72,7 @@ export const getSalesmen = async (navigate) => {
   });
 
   const data = await response.json();
-  errorHandler(data, navigate);
+  errorHandler(data, navigate, message);
   // console.log('.... salesmen get service',data);
   return data;
 };
@@ -107,7 +108,7 @@ export const createSalesman = async (newSalesman, navigate) => {
   return data;
 };
 
-export const editSalesman = async (newSalesman, id, navigate) => {
+export const editSalesman = async (newSalesman, id, navigate, message) => {
   console.log(".... newSalesman service", JSON.stringify(newSalesman));
   const { token } = getUserData(navigate);
   const response = await fetch(URL + "/api/salesman/" + id, {
@@ -120,10 +121,11 @@ export const editSalesman = async (newSalesman, id, navigate) => {
     body: JSON.stringify(newSalesman),
   });
   const data = await response.json();
+  errorHandler(data, navigate, message);
   return data;
 };
 
-export const getSalesmanData = async ( id, navigate) => {
+export const getSalesmanData = async ( id, navigate, message) => {
   const { token } = getUserData(navigate);
   const response = await fetch(URL + "/api/salesman/" + id, {
     method: "GET",
@@ -134,7 +136,7 @@ export const getSalesmanData = async ( id, navigate) => {
     },
   });
   const data = await response.json();
-  errorHandler(data, navigate);
+  errorHandler(data, navigate, message);
   return data;
 };
 
@@ -153,4 +155,7 @@ export const logout = async (id) => {
 };
 
 
-export const editCreditor = () => {}
+export const editCreditor = (creditorData, id, navigate, message) => {
+  console.log('.... ',creditorData, id, navigate, message);
+  return {success: false, message: "zabota"}
+}
