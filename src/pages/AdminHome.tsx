@@ -23,7 +23,7 @@ const AdminHome = () => {
   const fetchSalesmen = async () => {
     setLoading(true);
     try {
-      const salesmen = await getSalesmen(navigate);
+      const salesmen = await getSalesmen(navigate, messageApi);
       setSalesmen(salesmen.data);
     } catch (error) {
       console.error("Failed to fetch salesmen:", error);
@@ -39,7 +39,7 @@ const AdminHome = () => {
 
   const handleEdit = async (data, id: string) => {
     const hideLoading = messageApi.loading(`Editing Salesman...`, 0);
-    const newUser = await editSalesman(formatFormValues(data), id, navigate);
+    const newUser = await editSalesman(formatFormValues(data), id, navigate, messageApi);
     setIsEditable(false);
     setSelectedSalesman({});
     hideLoading();
@@ -69,7 +69,7 @@ const AdminHome = () => {
     delete data.updatedAt
     // console.log('.... onDelete',data);
 
-    await editSalesman(formatFormValues(data), id, navigate);
+    await editSalesman(formatFormValues(data), id, navigate, messageApi);
     fetchSalesmen();
     setLoading(false);
   };
@@ -84,6 +84,7 @@ const AdminHome = () => {
         dataSource={salesmen}
         pagination={salesmen.length > 8 ? { pageSize: 8 } : false}
         loading={loading}
+        rowKey="_id"
         // style={{paddingLeft: "9%", paddingRight: "8%"}}
         // bordered
       />
@@ -163,7 +164,8 @@ const columns = (onEdit, onDelete) => [
     dataIndex: "birthDate",
     key: "birthDate",
     render: (birthDate: Date) => {
-      if (!birthDate) return "";
+      if (!birthDate ) return "";
+      console.log('.... birthDate',typeof(birthDate));
       return `${differenceInYears(new Date(), new Date(birthDate))} years`;
     },
   },

@@ -3,6 +3,8 @@ import { Form, Input, Select, Button, message, DatePicker } from "antd";
 import { CheckOutlined } from "@ant-design/icons";
 import { ISalesman } from "@/utils/types";
 import styles from "../styles/form.module.css";
+import moment from 'moment';
+import dayjs from "dayjs";
 
 const { Option } = Select;
 interface CustomFormProps {
@@ -39,7 +41,7 @@ const CustomForm = forwardRef<unknown, CustomFormProps>(({
     lastName: initialValues.lastName,
     email: initialValues.email,
     phone: initialValues.phone,
-    birthDate: initialValues.birthDate,
+    birthDate: dayjs(initialValues.birthDate),
     gender: initialValues.gender,
     address: initialValues.address,
   });
@@ -52,7 +54,7 @@ const CustomForm = forwardRef<unknown, CustomFormProps>(({
 
   const handleFormSubmitFailed = (errorInfo) => {
     console.error("Form submission failed:", errorInfo);
-    messageApi.error("Please correct the errors in the form.");
+    messageApi.error("There are validation errors. Please review the form and try again.");
   };
 
   const handleEditClick = () => {
@@ -159,10 +161,8 @@ const CustomForm = forwardRef<unknown, CustomFormProps>(({
             ]}
           >
             {editable ?
-            // <Input className={styles.formInput} /> :
-            // @TODO: fix initial values for datepicker
-            <DatePicker /> :
-            <span className={styles.formSpan}>{initialValues.birthDate}</span>}
+            <DatePicker format='DD/MM/YYYY' /> :
+            <span className={styles.formSpan}>{initialValues.birthDate ? moment(initialValues.birthDate).format('DD/MM/YYYY') : ''}</span>}
           </Form.Item>
         )}
 
@@ -193,14 +193,14 @@ const CustomForm = forwardRef<unknown, CustomFormProps>(({
             </Button>
           )}
           {editable && !isSubmittable && (
-            <>
+            <div style={{display: "flex"}}>
               <Button style={{ marginRight: 8 }} onClick={()=>setEditable(false)}>
                 Cancel
               </Button>
               <Button type="primary" htmlType="submit" loading={isLoading} icon={<CheckOutlined />}>
                 Submit
               </Button>
-            </>
+            </div>
           )}
           {isSubmittable && (
             <Button type="primary" htmlType="submit" loading={isLoading} icon={<CheckOutlined />}>
@@ -216,20 +216,22 @@ const CustomForm = forwardRef<unknown, CustomFormProps>(({
 export default CustomForm;
 
 export const formatFormValues = (values) => {
+  if (!values.birthDate ) delete values.birthDate;
+  console.log('.... values',values);
   return {
     ...values,
     username: `${values.firstName}${values.lastName}`,
   };
 };
 
-export const emptyUser = {
+export const emptyUser: ISalesman = {
   username: "",
   firstName: "",
   lastName: "",
   password: "",
   email: "",
   phone: "",
-  birthDate: 0,
+  birthDate: new Date(),
   gender: "",
   address: "",
 };
