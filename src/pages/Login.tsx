@@ -19,8 +19,8 @@ const Login = () => {
     }
 
     // if valid
-    console.log("Successful login. Updating user state...");
-    updateUser(response.data);
+    console.log("Successful login. Updating user state...", response.data);
+    await updateUser(response.data);
   };
 
   const handleGoBack = () => {
@@ -51,22 +51,24 @@ const Login = () => {
             layout="vertical"
             requiredMark={false}
           >
+            <div className={styles.label}>Username</div>
             <Form.Item
               // label={<span style={{fontSize:'12px'}}>Username</span>}
               name="username"
               rules={[{ required: true, message: "Please input your username!" }]}
               className={styles.formItem}
+              noStyle
             >
-              <div className={styles.label}>Username</div>
               <Input placeholder="Username"/>
             </Form.Item>
+
+            <div className={styles.label}>Password</div>
             <Form.Item
               // label="Password"
               name="password"
               rules={[{ required: true, message: "Please input your password!" }]}
               className={styles.formItem}
             >
-              <div className={styles.label}>Password</div>
               <Input.Password placeholder="Password"/>
             </Form.Item>
 

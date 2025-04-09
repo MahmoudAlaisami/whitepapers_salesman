@@ -60,7 +60,7 @@
   height: 1px;
   width: 80%;
   background-color: #ccc;
-  margin-bottom: 6vh;
+  margin-bottom: 4vh;
 }
 
 .form {
@@ -136,4 +136,6 @@
   color: rgba(0, 0, 0, 0.65);
   /* color: var(--color-ii); */
   /* margin-bottom: 2px; */
+  width: 100%;
+  margin-top: 1vh;
 }
