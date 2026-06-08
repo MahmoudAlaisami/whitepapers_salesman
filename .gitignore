@@ -9,6 +9,8 @@ build/dist
 build/node_modules
 build/dist.tar.gz
 dist
+build/
+build-files/
 
 # testing
 /coverage
