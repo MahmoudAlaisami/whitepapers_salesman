@@ -11,6 +11,7 @@ build/dist.tar.gz
 dist
 build/
 build-files
+build-files/*
 
 # testing
 /coverage
