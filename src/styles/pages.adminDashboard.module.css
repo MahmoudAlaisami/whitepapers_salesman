@@ -1,0 +1,593 @@
+/* Enhanced Admin Dashboard Styles */
+
+.dashboardContainer {
+  min-height: 100vh;
+  background: var(--color-gray-50);
+}
+
+.dashboardContent {
+  padding: var(--spacing-xl);
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Dashboard Header */
+.dashboardHeader {
+  margin-bottom: var(--spacing-2xl);
+}
+
+.headerContent {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-lg);
+}
+
+.headerText {
+  flex: 1;
+  min-width: 300px;
+}
+
+.dashboardTitle {
+  color: var(--color-text);
+  margin: 0 0 var(--spacing-sm) 0;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.dashboardSubtitle {
+  color: var(--color-text-light);
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.headerActions {
+  display: flex;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+}
+
+/* System Status */
+.systemStatus {
+  margin-bottom: var(--spacing-2xl);
+}
+
+/* Statistics Section */
+.statsSection {
+  margin-bottom: var(--spacing-2xl);
+}
+
+.statCard {
+  border: none;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  background: var(--color-white);
+  transition: var(--transition-normal);
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.statCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--gradient-primary);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+}
+
+.statCard:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+.statTrend {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  margin-top: var(--spacing-sm);
+  font-size: 0.9rem;
+}
+
+/* Activity Card */
+.activityCard {
+  border: none;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  background: var(--color-white);
+  height: 100%;
+}
+
+.activityItem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.activityTime {
+  color: var(--color-text-light);
+  font-size: 0.85rem;
+  margin-top: var(--spacing-xs);
+}
+
+/* Performers Card */
+.performersCard {
+  border: none;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  background: var(--color-white);
+  height: 100%;
+}
+
+.performerCell {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.performerName {
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+/* Health Card */
+.healthCard {
+  border: none;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  background: var(--color-white);
+  height: 100%;
+}
+
+.healthContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-lg);
+  text-align: center;
+}
+
+.healthDetails {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+/* Actions Card */
+.actionsCard {
+  border: none;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  background: var(--color-white);
+  height: 100%;
+}
+
+/* Alerts Card */
+.alertsCard {
+  border: none;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  background: var(--color-white);
+  height: 100%;
+}
+
+/* Chart Cards */
+.chartCard {
+  border: none;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  background: var(--color-white);
+  height: 400px;
+}
+
+.chartPlaceholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 300px;
+  gap: var(--spacing-lg);
+  color: var(--color-text-light);
+}
+
+/* Card Animations */
+.statCard,
+.activityCard,
+.performersCard,
+.healthCard,
+.actionsCard,
+.alertsCard,
+.chartCard {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Staggered Animation */
+.statCard:nth-child(1) { animation-delay: 0.1s; }
+.statCard:nth-child(2) { animation-delay: 0.2s; }
+.statCard:nth-child(3) { animation-delay: 0.3s; }
+.statCard:nth-child(4) { animation-delay: 0.4s; }
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .dashboardContent {
+    padding: var(--spacing-lg);
+  }
+  
+  .headerContent {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+  
+  .headerActions {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboardContent {
+    padding: var(--spacing-md);
+  }
+  
+  .dashboardTitle {
+    font-size: 1.75rem;
+  }
+  
+  .dashboardSubtitle {
+    font-size: 1rem;
+  }
+  
+  .headerActions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .headerActions .ant-btn {
+    width: 100%;
+  }
+  
+  .statsSection .ant-col {
+    margin-bottom: var(--spacing-md);
+  }
+  
+  .chartCard {
+    height: 300px;
+  }
+  
+  .chartPlaceholder {
+    height: 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboardContent {
+    padding: var(--spacing-sm);
+  }
+  
+  .dashboardTitle {
+    font-size: 1.5rem;
+  }
+  
+  .dashboardSubtitle {
+    font-size: 0.9rem;
+  }
+  
+  .statCard {
+    padding: var(--spacing-md);
+  }
+  
+  .activityCard,
+  .performersCard,
+  .healthCard,
+  .actionsCard,
+  .alertsCard {
+    padding: var(--spacing-sm);
+  }
+  
+  .healthContent {
+    gap: var(--spacing-md);
+  }
+  
+  .chartCard {
+    height: 250px;
+  }
+  
+  .chartPlaceholder {
+    height: 150px;
+    gap: var(--spacing-md);
+  }
+}
+
+/* Loading States */
+.ant-card-loading {
+  border-radius: var(--radius-xl);
+}
+
+.ant-skeleton-content .ant-skeleton-title {
+  background: var(--color-gray-200);
+  border-radius: var(--radius-sm);
+}
+
+.ant-skeleton-content .ant-skeleton-paragraph > li {
+  background: var(--color-gray-200);
+  border-radius: var(--radius-sm);
+}
+
+/* Custom Ant Design Overrides */
+.ant-card {
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+}
+
+.ant-card-head {
+  border-bottom: 1px solid var(--color-gray-200);
+  padding: var(--spacing-lg) var(--spacing-xl);
+}
+
+.ant-card-body {
+  padding: var(--spacing-xl);
+}
+
+.ant-statistic-title {
+  color: var(--color-text-light);
+  font-weight: 500;
+  margin-bottom: var(--spacing-sm);
+}
+
+.ant-statistic-content {
+  color: var(--color-text);
+}
+
+.ant-timeline-item-content {
+  margin-left: var(--spacing-lg);
+}
+
+.ant-progress-circle .ant-progress-text {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.ant-table {
+  border-radius: var(--radius-lg);
+}
+
+.ant-table-thead > tr > th {
+  background: var(--color-gray-50);
+  border-bottom: 1px solid var(--color-gray-200);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.ant-table-tbody > tr > td {
+  border-bottom: 1px solid var(--color-gray-100);
+}
+
+.ant-table-tbody > tr:hover > td {
+  background: var(--color-gray-50);
+}
+
+.ant-list-item {
+  padding: var(--spacing-md) 0;
+  border-bottom: 1px solid var(--color-gray-100);
+}
+
+.ant-list-item:last-child {
+  border-bottom: none;
+}
+
+.ant-btn {
+  border-radius: var(--radius-lg);
+  font-weight: 500;
+  transition: var(--transition-normal);
+}
+
+.ant-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.ant-btn-primary {
+  background: var(--gradient-primary);
+  border: none;
+  box-shadow: var(--shadow-sm);
+}
+
+.ant-btn-primary:hover {
+  background: var(--gradient-primary);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Alert Customization */
+.ant-alert {
+  border-radius: var(--radius-lg);
+  border: none;
+  box-shadow: var(--shadow-sm);
+}
+
+.ant-alert-success {
+  background: linear-gradient(135deg, #f6ffed 0%, #f0f9ff 100%);
+  border-left: 4px solid var(--color-success);
+}
+
+.ant-alert-warning {
+  background: linear-gradient(135deg, #fffbe6 0%, #fff7e6 100%);
+  border-left: 4px solid var(--color-warning);
+}
+
+.ant-alert-info {
+  background: linear-gradient(135deg, #e6f7ff 0%, #f0f9ff 100%);
+  border-left: 4px solid var(--color-info);
+}
+
+/* Timeline Customization */
+.ant-timeline-item-head {
+  background: var(--color-white);
+  border: 2px solid var(--color-gray-300);
+}
+
+.ant-timeline-item-head-custom {
+  background: var(--color-white);
+  border: 2px solid var(--color-gray-300);
+}
+
+.ant-timeline-item-content {
+  color: var(--color-text);
+}
+
+/* Progress Customization */
+.ant-progress-circle {
+  margin-bottom: var(--spacing-md);
+}
+
+.ant-progress-text {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+/* Badge Customization */
+.ant-badge-dot {
+  width: 8px;
+  height: 8px;
+}
+
+/* Focus States */
+.ant-btn:focus,
+.ant-card:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+}
+
+/* Hover Effects */
+.statCard:hover .ant-statistic-title {
+  color: var(--color-primary);
+}
+
+.performerCell:hover .performerName {
+  color: var(--color-primary);
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  .statCard,
+  .activityCard,
+  .performersCard,
+  .healthCard,
+  .actionsCard,
+  .alertsCard,
+  .chartCard {
+    border: 2px solid var(--color-text);
+  }
+  
+  .ant-btn {
+    border: 2px solid var(--color-text);
+  }
+}
+
+/* Print Styles */
+@media print {
+  .dashboardContainer {
+    background: white;
+  }
+  
+  .headerActions {
+    display: none;
+  }
+  
+  .statCard,
+  .activityCard,
+  .performersCard,
+  .healthCard,
+  .actionsCard,
+  .alertsCard,
+  .chartCard {
+    box-shadow: none;
+    border: 1px solid var(--color-gray-300);
+    break-inside: avoid;
+  }
+  
+  .chartPlaceholder {
+    display: none;
+  }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-gray-100);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-gray-400);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gray-500);
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .dashboardContainer {
+    background: var(--color-gray-900);
+  }
+  
+  .statCard,
+  .activityCard,
+  .performersCard,
+  .healthCard,
+  .actionsCard,
+  .alertsCard,
+  .chartCard {
+    background: var(--color-gray-800);
+    color: var(--color-white);
+  }
+  
+  .dashboardTitle {
+    color: var(--color-white);
+  }
+  
+  .dashboardSubtitle {
+    color: var(--color-gray-400);
+  }
+  
+  .ant-table-thead > tr > th {
+    background: var(--color-gray-700);
+    color: var(--color-white);
+  }
+  
+  .ant-table-tbody > tr > td {
+    color: var(--color-white);
+  }
+  
+  .ant-table-tbody > tr:hover > td {
+    background: var(--color-gray-700);
+  }
+}

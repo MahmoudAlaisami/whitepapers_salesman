@@ -1,7 +1,7 @@
 scripts:
   # Development
   start: vite
-  dev: vite
+  dev: vite --port 5001
   
   tar:
     script: tar -czf build/dist.tar.gz -C build/dist . && rm -rf build/dist

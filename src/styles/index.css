@@ -23,17 +23,109 @@ code {
     monospace;
 }
 
-:root {
+/* :root {
   --color-i: #4d818c;
   --color-ii: #325765;
   --color-iii: #162336;
   --color-iv: #f4d32c;
   --color-v: #cc171d;
-  /* --color-vi: #A33193;
-  --color-vii: #9d51a9;
-  --color-viii: #9965ba; */
+  --color-vi: #b84449;
+  --color-vii: #d8222b;
   --color-w: #fff;
   --color-wi: #EBF1F2;
   --color-w-d: #cdcdcd;
   --color-b: #000;
+} */
+
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+
+/* CSS Variables */
+:root {
+  /* Financial App Palette: trust + clarity */
+  --color-primary: #0b3558;
+  --color-primary-light: #1f5f93;
+  --color-primary-dark: #072743;
+
+  --color-secondary: #0f766e;
+  --color-secondary-light: #14b8a6;
+  --color-secondary-dark: #115e59;
+
+  /* Neutral Colors */
+  --color-text: #10243a;
+  --color-text-light: #4c637a;
+  --color-text-lighter: #7a8fa5;
+  --color-white: #ffffff;
+  --color-gray-50: #f7fafc;
+  --color-gray-100: #edf2f7;
+  --color-gray-200: #dbe5ee;
+  --color-gray-300: #c4d2df;
+  --color-gray-400: #99adbf;
+  --color-gray-500: #6e849a;
+  --color-gray-600: #4d657d;
+  --color-gray-700: #354e66;
+  --color-gray-800: #243a52;
+  --color-gray-900: #14283f;
+
+  /* Semantic Colors */
+  --color-success: #1f9d55;
+  --color-warning: #c99700;
+  --color-error: #c0392b;
+  --color-info: #1f5f93;
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, #0b3558 0%, #1f5f93 100%);
+  --gradient-secondary: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%);
+  --gradient-hero: linear-gradient(135deg, #0b3558 0%, #134772 60%, #1f5f93 100%);
+  --gradient-card: linear-gradient(145deg, #ffffff 0%, #f3f7fb 100%);
+
+  /* Backward-compat aliases used in legacy modules */
+  --color-i: var(--color-secondary-light);
+  --color-ii: var(--color-secondary-dark);
+  --color-iii: var(--color-primary-dark);
+  --color-iv: #d4af37;
+  --color-v: var(--color-error);
+  --color-vi: #9f3a40;
+  --color-vii: #b12a35;
+  --color-w: var(--color-white);
+  --color-wi: var(--color-gray-100);
+  --color-w-d: var(--color-gray-300);
+  --color-b: #0b1622;
+  
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  
+  /* Spacing */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 3rem;
+  --spacing-3xl: 4rem;
+  --spacing-4xl: 6rem;
+  
+  /* Border Radius */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-full: 9999px;
+  
+  /* Transitions */
+  --transition-fast: 0.15s ease-in-out;
+  --transition-normal: 0.3s ease-in-out;
+  --transition-slow: 0.5s ease-in-out;
+}
+
+
+/* Base Styles */
+* {
+  box-sizing: border-box;
 }

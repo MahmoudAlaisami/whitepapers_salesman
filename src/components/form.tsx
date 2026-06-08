@@ -50,6 +50,7 @@ const CustomForm = forwardRef<unknown, CustomFormProps>(({
     if(!editable) return messageApi.warning("edit the form first");
     console.log('.... form values',values);
     onSubmit(values);
+    setEditable(false);
   }
 
   const handleFormSubmitFailed = (errorInfo) => {

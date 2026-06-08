@@ -1,18 +1,30 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
 import { adminName } from "./../config/credentials";
-import { useNavigate } from "react-router-dom";
 
-const AuthContext = createContext();
+type AuthContextValue = {
+  isAuthenticated: () => boolean;
+  updateUser: (_user: StoredUser | null) => Promise<void>;
+  user: StoredUser | null;
+  isLoading: boolean;
+  adminState: boolean;
+  updateIsLoading: (newstate: boolean) => void;
+};
+
+type StoredUser = {
+  username?: string;
+  [key: string]: unknown;
+};
+
+const AuthContext = createContext<AuthContextValue | null>(null);
 export const AuthProvider = ({ children }) => {
-  const navigate = useNavigate();
-  const [user, setUser] = useState(null);
+  const [user, setUser] = useState<StoredUser | null>(null);
   const [adminState, setAdminState] = useState<boolean>(false);
   const [isUserLoading, setISUserLoading] = useState<boolean>(true);
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
   useEffect(() => {
     setISUserLoading(true);
-    const storedUser = JSON.parse(localStorage.getItem("user"));
+    const storedUser = JSON.parse(localStorage.getItem("whitepapersSalesman"));
     if (storedUser) {
       console.log("Auth_User: retrieved");
       setUser(storedUser);
@@ -30,22 +42,15 @@ export const AuthProvider = ({ children }) => {
 
   const updateUser = async(_user) => {
     console.log("Auth_User: updating", _user);
-    if(_user) localStorage.setItem("user", JSON.stringify(_user));
+    if(_user) localStorage.setItem("whitepapersSalesman", JSON.stringify(_user));
     setUser(_user);
     console.log("Auth_User: updated", user);
   };
   useEffect(() => {
-    // console.log("Auth_User: state", user); // Logs the updated value
     if (user?.username === adminName) {
       setAdminState(true);
-      console.log("Auth_Admin_2: true");
-    }
-    if (user) {
-      console.log('.... ',user, adminState);
-      if(user.username === adminName) {
-        return navigate("/admin");
-      };
-      navigate("/home");
+    } else {
+      setAdminState(false);
     }
   }, [user]);
 

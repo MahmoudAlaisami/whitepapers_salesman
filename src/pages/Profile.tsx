@@ -1,14 +1,13 @@
 import React, { useState, useEffect } from "react";
-import { message } from "antd";
-import NavBar from "../components/NavBar";
+import { message, Avatar, Skeleton } from "antd";
+import { UserOutlined } from "@ant-design/icons";
 import AntdConfig from "../components/AntdConfig";
 import CustomForm, { formatFormValues, emptyUser } from "../components/form";
-import { editSalesman, getUserData } from "../utils/service";
+import { editSalesman, getSalesmanProfile } from "../utils/service";
 import { useNavigate } from "react-router-dom";
 import styles from "../styles/pages.form.module.css";
+import pageStyles from "../styles/pages.profile.module.css";
 import { ISalesman } from "@/utils/types";
-
-// form reser fields?
 
 const Profile = () => {
   const [isLoading, setIsLoading] = useState(false);
@@ -17,14 +16,13 @@ const Profile = () => {
   const navigate = useNavigate();
 
   const fetchSalesman = async () => {
-    const salesman = await getUserData(navigate);
+    const salesman = await getSalesmanProfile(navigate, messageApi);
     console.log(".... get user data ... useeffect .. profile", salesman);
-    setSalesman(salesman);
+    setSalesman(salesman.data);
   };
 
   useEffect(() => {
     fetchSalesman();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const handleFormSubmit = async (values) => {
@@ -38,6 +36,7 @@ const Profile = () => {
       const response = await editSalesman(formattedValues, salesman?._id, navigate, messageApi);
       if (response.success) {
         messageApi.success("Salesman updated successfully!");
+        setSalesman(response.data);
       } else {
         messageApi.error(response.message || "Failed to update salesman.");
       }
@@ -50,24 +49,56 @@ const Profile = () => {
     }
   };
 
+  const displayName =
+    [salesman.firstName, salesman.lastName].filter(Boolean).join(" ").trim() ||
+    salesman.username ||
+    "Your profile";
+  const initial =
+    (salesman.firstName?.[0] || salesman.username?.[0] || "U").toUpperCase();
+  const loaded = Boolean(salesman?._id);
+
   return (
-    <div className={styles.container}>
+    <div className={`${styles.container} ${pageStyles.pageContainer}`}>
       {contextHolder}
-      <NavBar />
-      <div className={styles.innerContainer}>
-        <div className={styles.body}>
-          <div className={styles.formContainer}>
-            <AntdConfig>
-              <CustomForm
-                onSubmit={handleFormSubmit}
-                initialValues={salesman}
-                fieldsToOmit={["password"]}
-                isLoading={isLoading}
-                isEditable={true}
-                footerLeftMargin={8}
-              />
-            </AntdConfig>
+      <div className={`${styles.formContainer} ${pageStyles.formShell}`}>
+        <div className={pageStyles.hero}>
+          {loaded ? (
+            <Avatar size={72} className={pageStyles.avatar} icon={<UserOutlined />}>
+              {salesman.firstName || salesman.username ? initial : null}
+            </Avatar>
+          ) : (
+            <Skeleton.Avatar active size={72} shape="circle" />
+          )}
+          <div className={pageStyles.heroText}>
+            {loaded ? (
+              <>
+                <h1 className={pageStyles.title}>{displayName}</h1>
+                <p className={pageStyles.subtitle}>
+                  Update your contact details and personal information. Changes apply to your account
+                  immediately after you save.
+                </p>
+                {salesman.username ? (
+                  <p className={pageStyles.username}>@{salesman.username}</p>
+                ) : null}
+              </>
+            ) : (
+              <>
+                <Skeleton active title={{ width: "60%" }} paragraph={{ rows: 2, width: ["100%", "90%"] }} />
+              </>
+            )}
           </div>
+        </div>
+        <div className={pageStyles.formWrap}>
+          <AntdConfig>
+            <CustomForm
+              onSubmit={handleFormSubmit}
+              initialValues={salesman as unknown as Record<string, string | number>}
+              fieldsToOmit={["password"]}
+              isLoading={isLoading}
+              isEditable={true}
+              footerLeftMargin={8}
+            />
+          </AntdConfig>
         </div>
       </div>
     </div>

@@ -10,14 +10,14 @@ const NavbarMenu = () => {
   const { user, updateUser } = useAuth();
   // const navigate = useNavigate();
 
-  const handleThemeSwitch = () => {
-    console.log(".... theme switched");
-  };
+  // const handleThemeSwitch = () => {
+  //   console.log(".... theme switched");
+  // };
 
   const handleLogout = async () => {
     await logout(user._id);
-    localStorage.removeItem("user");
-    updateUser()
+    localStorage.removeItem("whitepapersSalesman");
+    updateUser(null);
     // navigate("/login")
     console.log(".... logout");
   };
@@ -49,11 +49,11 @@ const NavbarMenu = () => {
         components: {
           Button: {
             defaultHoverBg: "",
-            defaultHoverBorderColor: "#162336",
-            defaultHoverColor: "#162336",
+            defaultHoverBorderColor: "var(--color-primary-dark)",
+            defaultHoverColor: "var(--color-primary-dark)",
             defaultActiveBg: "",
-            defaultActiveBorderColor: "#4d818c",
-            defaultActiveColor: "#4d818c",
+            defaultActiveBorderColor: "var(--color-secondary-light)",
+            defaultActiveColor: "var(--color-secondary-light)",
           },
         },
       }}

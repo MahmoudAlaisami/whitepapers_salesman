@@ -1,0 +1,85 @@
+.pageContainer {
+  min-height: 100%;
+  padding: clamp(1rem, 2.5vw, 2.25rem);
+  background:
+    radial-gradient(1200px 500px at 50% -10%, rgba(31, 95, 147, 0.14), transparent 60%),
+    linear-gradient(180deg, var(--color-gray-50) 0%, #f1f6fb 100%);
+}
+
+.formShell {
+  width: min(860px, 100%);
+  margin: 0 auto;
+  padding: clamp(1rem, 2vw, 2rem);
+  border-radius: 20px;
+  border: 1px solid var(--color-gray-200);
+  background: #ffffff;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--color-gray-100);
+}
+
+.avatar {
+  flex-shrink: 0;
+  background: var(--gradient-primary) !important;
+  color: var(--color-white) !important;
+  font-weight: 700;
+  font-size: 1.35rem;
+  box-shadow: var(--shadow-md);
+}
+
+.heroText {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
+
+.title {
+  margin: 0;
+  color: var(--color-primary-dark);
+  font-size: clamp(1.2rem, 1.9vw, 1.65rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.subtitle {
+  margin: 0.35rem 0 0;
+  color: var(--color-text-light);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.username {
+  margin: 0.25rem 0 0;
+  font-size: 0.85rem;
+  color: var(--color-text-lighter);
+}
+
+.formWrap {
+  width: 100%;
+}
+
+@media screen and (max-width: 768px) {
+  .pageContainer {
+    padding: 0.8rem 0.55rem;
+  }
+
+  .formShell {
+    padding: 0.9rem 0.75rem;
+    border-radius: 14px;
+  }
+
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85rem;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+  }
+}

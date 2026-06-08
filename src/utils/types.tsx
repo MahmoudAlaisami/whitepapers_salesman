@@ -17,6 +17,18 @@ export interface ISalesman {
   loggedInAt?: Date;
 }
 
-export interface ICreditor extends ISalesman {
-  salesman_id: string;
+/** Matches Creditor API document (no username / birthDate / gender on model) */
+export interface ICreditor {
+  _id?: string;
+  email?: string;
+  phone?: string;
+  firstName?: string;
+  lastName?: string;
+  businessName?: string;
+  address?: string;
+  status?: "active" | "suspended";
+  salesman_id?: string;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  is_deleted?: boolean;
 }

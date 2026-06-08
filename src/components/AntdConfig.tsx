@@ -7,16 +7,15 @@ const AntdConfig = ({ children }) => {
       theme={{
         components: {
           Form: {
-            /* here is your component tokens */
-            // labelRequiredMarkColor: '#cc171d'
-            labelRequiredMarkColor: 'red'
-            // labelRequiredMarkColor: '#000'
+            labelRequiredMarkColor: "var(--color-error)",
           },
         },
         token: {
-          /* here is your global tokens */
-          colorPrimary: "#162336",
-          colorError: "#cc171d"
+          colorPrimary: "var(--color-primary)",
+          colorError: "var(--color-error)",
+          colorInfo: "var(--color-info)",
+          colorSuccess: "var(--color-success)",
+          colorWarning: "var(--color-warning)",
         },
       }}
     >

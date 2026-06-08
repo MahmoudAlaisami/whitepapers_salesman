@@ -4,7 +4,7 @@ import { VITE_SERVER_URL } from "@/config/credentials";
 const URL = VITE_SERVER_URL//import.meta.env.VITE_SERVER_URL
 
 export const getUserData = (navigate) => {
-  const user = JSON.parse(localStorage.getItem("user"));
+  const user = JSON.parse(localStorage.getItem("whitepapersSalesman"));
   if (!user) return navigate("/login");
   return user;
 };
@@ -25,9 +25,45 @@ export const login = async ({ username, password, messageApi }) => {
   return data;
 };
 
+export const signup = async (body: {
+  username: string;
+  password: string;
+  firstName: string;
+  lastName: string;
+  email?: string;
+  phone?: string;
+  gender?: "male" | "female";
+}) => {
+  const response = await fetch(URL + "/signup", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "access-control-allow-origin": "*",
+    },
+    body: JSON.stringify(body),
+  });
+  return response.json();
+};
+
 export const getCreditors = async (navigate, message) => {
   const { token } = getUserData(navigate);
   const response = await fetch(URL + "/api/creditor", {
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
+      "access-control-allow-origin": "*",
+      authorization: `Bearer ${token}`,
+    },
+  });
+
+  const data = await response.json();
+  errorHandler(data, navigate, message);
+  return data;
+};
+
+export const getSalesmanDashboard = async (navigate, message) => {
+  const { token } = getUserData(navigate);
+  const response = await fetch(URL + "/api/dashboard", {
     method: "GET",
     headers: {
       "Content-Type": "application/json",
@@ -77,8 +113,22 @@ export const getSalesmen = async (navigate, message) => {
   return data;
 };
 
-export const editSalesmanProfile = async (newSalesman, navigate) => {
-  console.log(".... newSalesman service", JSON.stringify(newSalesman));
+export const getSalesmanProfile = async (navigate, message) => {
+  const { token } = getUserData(navigate);
+  const response = await fetch(URL + "/api/profile", {
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
+      "access-control-allow-origin": "*",
+      authorization: `Bearer ${token}`,
+    },
+  });
+  const data = await response.json();
+  errorHandler(data, navigate, message);
+  return data;
+};
+
+export const editSalesmanProfile = async (newSalesman, navigate, message) => {
   const { token } = getUserData(navigate);
   const response = await fetch(URL + "/api/profile", {
     method: "PUT",
@@ -90,6 +140,7 @@ export const editSalesmanProfile = async (newSalesman, navigate) => {
     body: JSON.stringify(newSalesman),
   });
   const data = await response.json();
+  errorHandler(data, navigate, message);
   return data;
 };
 
@@ -134,6 +185,22 @@ export const getSalesmanData = async ( id, navigate, message) => {
       "access-control-allow-origin": "*",
       authorization: `Bearer ${token}`,
     },
+  });
+  const data = await response.json();
+  errorHandler(data, navigate, message);
+  return data;
+};
+
+export const resetSalesmanPassword = async (id, password, navigate, message) => {
+  const { token } = getUserData(navigate);
+  const response = await fetch(URL + "/api/salesman/" + id + "/reset-password", {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+      "access-control-allow-origin": "*",
+      authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({ password }),
   });
   const data = await response.json();
   errorHandler(data, navigate, message);

@@ -1,17 +1,18 @@
 import React, { useState, useEffect } from "react";
-import { Modal, Table, Button } from "antd";
+import { Modal, Table, Button, message } from "antd";
 import { getSalesmanData } from "../utils/service";
 import { useNavigate } from "react-router-dom";
-import { render } from "@testing-library/react";
 
 const SalesmanData = ({ salesman, isModalVisible, closeModal }) => {
   const [data, setData] = useState([]);
+  const [messageApi, contextHolder] = message.useMessage();
   const navigate = useNavigate();
+  console.log('SalesmanData.... SalesmanData.... SalesmanData.... ',);
 
   useEffect(() => {
     const fetchSalesmanData = async () => {
       console.log('.... salesman.id',salesman);
-      const response = await getSalesmanData(salesman._id, navigate);
+      const response = await getSalesmanData(salesman._id, navigate, messageApi);
       console.log('.... response',response);
       setData(response.data);
     };
@@ -22,6 +23,7 @@ const SalesmanData = ({ salesman, isModalVisible, closeModal }) => {
 
   return (
     <Modal open={isModalVisible} footer={null} height={"80vh"} width={"80vw"}>
+      {contextHolder}
       {/* <Space style={{height: "100vh", width: "100vw", backgroundColor: "red", zIndex: 5}}> */}
       <div style={{ display: "inline-flex", justifyContent: "center", alignItems: "center", width: "100%" }}>
         title={salesman.username}

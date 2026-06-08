@@ -7,12 +7,12 @@ const UserProfileViewAntdConfig = ({children}) => {
       theme={{
         components: {
           Button: {
-            defaultHoverBg: "var(--color-i)",
-            defaultHoverColor: "var(--color-iii)",
-            defaultHoverBorderColor: "var(--color-iv)",
-            defaultActiveBg: "var(--color-iii)",
-            defaultActiveColor: "var(--color-iv)",
-            defaultActiveBorderColor: "var(--color-iii)",
+            defaultHoverBg: "var(--color-gray-100)",
+            defaultHoverColor: "var(--color-primary-dark)",
+            defaultHoverBorderColor: "var(--color-primary)",
+            defaultActiveBg: "var(--color-primary-dark)",
+            defaultActiveColor: "var(--color-white)",
+            defaultActiveBorderColor: "var(--color-primary-dark)",
           }
         },
       }}

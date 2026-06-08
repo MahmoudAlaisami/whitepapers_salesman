@@ -1,0 +1,36 @@
+/* HomeLayout Styles */
+
+.layoutContainer {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.mainContent {
+  flex: 1;
+  padding-top: 70px; /* Account for fixed navbar */
+  background: var(--color-gray-50);
+  min-height: calc(100vh - 70px);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .mainContent {
+    padding-top: 60px; /* Account for smaller mobile navbar */
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .mainContent {
+    background: var(--color-gray-900);
+  }
+}
+
+/* Print styles */
+@media print {
+  .mainContent {
+    padding-top: 0;
+    background: white;
+  }
+}

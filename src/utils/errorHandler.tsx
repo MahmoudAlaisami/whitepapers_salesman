@@ -6,7 +6,7 @@ const errorHandler = (response, navigate, message, logout = () => {}) => {
 
   const handleSessionExpired = () => {
     message.error("Session has expired! Please sign in again.");
-    localStorage.removeItem("user");
+    localStorage.removeItem("whitepapersSalesman");
     navigate("/login");
     console.log(".... errorHandler", responseMessage);
   };
@@ -16,7 +16,7 @@ const errorHandler = (response, navigate, message, logout = () => {}) => {
     message.info(
       'You signed in on another device!\nIf you want to continue on this device, click "OK" and sign in again.'
     );
-    localStorage.removeItem("user");
+    localStorage.removeItem("whitepapersSalesman");
     navigate("/login");
     return logout();
   };

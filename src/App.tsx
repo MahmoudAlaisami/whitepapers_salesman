@@ -3,12 +3,15 @@ import styles from "./styles/App.module.css";
 import { HashRouter as Router, Routes, Route } from "react-router-dom";
 import { AuthProvider } from "@/utils/AuthProvider";
 import {ProtectedRoutes, ProtectedAdminRoutes, Authredirect} from "./utils/ProtectedRoutes";
+import HomeLayout from "./layouts/HomeLayout";
 import Landing from "./pages/Landing";
 import Login from "./pages/Login";
-import Home from "./pages/Home";
+import Signup from "./pages/Signup";
+import Creditors from "./pages/Creditors";
 import Dashboard from "./pages/Dashboard";
 import Profile from "./pages/Profile";
-import AdminHome from "./pages/AdminHome";
+import AdminHome from "./pages/admin/AdminHome";
+import AdminDashboard from "./pages/admin/AdminDashboard";
 
 function App() {
   return (
@@ -20,15 +23,19 @@ function App() {
 
               <Route element={<Authredirect/>}>
                 <Route element={<Login />} path="/login" />
+                <Route element={<Signup />} path="/signup" />
               </Route>
 
               <Route element={<ProtectedRoutes />}>
-                <Route element={<Home />} path="home" />
-                <Route element={<Dashboard />} path="sales" />
-                <Route element={<Profile />} path="profile" />
+                <Route element={<HomeLayout />}>
+                  <Route element={<Dashboard />} path="home" />
+                  <Route element={<Creditors />} path="creditors" />
+                  <Route element={<Profile />} path="profile" />
 
-                <Route element={<ProtectedAdminRoutes />}>
-                  <Route element={<AdminHome />} path="admin" />
+                  <Route path="admin" element={<ProtectedAdminRoutes />}>
+                    <Route element={<AdminHome />} path="salesmen" />
+                    <Route element={<AdminDashboard />} path="dashboard" />
+                  </Route>
                 </Route>
               </Route>
             </Routes>

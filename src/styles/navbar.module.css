@@ -1,100 +1,729 @@
+/* Enhanced NavBar Styles */
+
 .navbar {
-  width: 100%;
-  height: 6.5vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: 70px;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  box-sizing: border-box;
-  padding: 15px 8%;
-  padding-right: 1%;
-
-  background-color: #A33193;
-  background-color: #9d51a9;
-  background-color: #9965ba;
-  background-color: #f4d32c;
-  background-color: #cc171d;
-  background-color: #162336;
-  background-color: #4d818c;
-  background-color: #325765;
-
+  justify-content: space-between;
+  padding: 0 var(--spacing-xl);
+  background: var(--gradient-primary);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(0);
+  transition: transform 0.3s ease, var(--transition-normal);
 }
 
-.navbar img {
-  /* position: relative;
-  top: 5px;
-  height: 300%; */
-  height: 6.5vh;
+.navbarHidden {
+  transform: translateY(-100%);
 }
-.navbar div {
+
+/* Landing: transparent glass + bottom shadow */
+.navbarLanding {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: none;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.12);
+}
+
+.navbarLanding .brandName {
+  color: var(--color-white);
+}
+
+.navbarLanding .authLink {
+  color: var(--color-white);
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.65);
+}
+
+.navbarLanding .authLink:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: var(--color-white);
+  color: var(--color-white);
+}
+
+.navbarLanding .authLinkPrimary {
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+  border: none;
+  color: var(--color-white);
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.45);
+}
+
+.navbarLanding .authLinkPrimary:hover {
+  background: linear-gradient(135deg, #fcd34d 0%, #fbbf24 100%);
+  border: none;
+  color: var(--color-white);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(245, 158, 11, 0.55);
+}
+
+.navbarLanding:hover {
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.16);
+}
+
+/* Logo Section */
+.logoSection {
   display: flex;
-  justify-content: flex-end;
+  align-items: center;
+  flex-shrink: 0;
 }
 
-.navbar ul {
-  padding: 10px 30px;
-  margin-right: 7vw;
-  border-radius: 30px;
-  box-shadow: 0 0 30px 0 rgba(0, 0, 0, 0.25);
-  /* background-color: #f4d32c; */
-}
-
-.navbar a {
+.logoLink {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
   text-decoration: none;
-  color: inherit;
+  color: var(--color-white);
+  transition: var(--transition-normal);
 }
 
-.navbar ul li {
-  display: inline-block;
-  padding: 5px 10px;
-  margin: 0 10px;
-  color: #cc171d;
-  color: #FCB51F;
-  color: #162336;
-  color: #f4d32c;
-  color: #fff;
-  
+.logoLink:hover {
+  transform: scale(1.05);
 }
 
-.navbar ul li:hover {
-  color: rgba(0, 0, 0, 0.4);
+.logo {
+  height: 45px;
+  width: auto;
+  border-radius: var(--radius-md);
+  transition: var(--transition-normal);
 }
 
-.navbar ul li:active {
-  transform: translateY(2px);
+.brandName {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-white);
+  letter-spacing: -0.02em;
 }
 
-.active {
-  color: #f4d32c !important;
-  font-size: larger;
+/* Guest Auth (landing / logged out) */
+.authSection {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  flex-shrink: 0;
+  margin-left: auto;
 }
 
-.menu {
-  color: #fff;
+.authLink {
+  display: flex;
+  align-items: center;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  color: var(--color-white);
+  text-decoration: none;
+  border-radius: var(--radius-lg);
+  font-weight: 500;
+  font-size: 0.95rem;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  transition: var(--transition-normal);
 }
 
-.menu:hover {
-  color: #162336;
+.authLink:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.6);
+  transform: translateY(-2px);
 }
 
-.menuContainer {
+.authLinkPrimary {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.5);
+  font-weight: 600;
+}
+
+.authLinkPrimary:hover {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: var(--color-white);
+}
+
+/* Desktop Navigation */
+.desktopNav {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  justify-content: center;
+}
+
+.navList {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navItem {
+  position: relative;
+}
+
+.navLink {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md) var(--spacing-lg);
+  color: var(--color-white);
+  text-decoration: none;
+  border-radius: var(--radius-lg);
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+.navLink::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.1);
+  transition: var(--transition-normal);
+}
+
+.navLink:hover::before {
+  left: 0;
+}
+
+.navLink:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+.navIcon {
+  font-size: 1.1rem;
+  transition: var(--transition-normal);
+}
+
+.navLink:hover .navIcon {
+  transform: scale(1.1);
+}
+
+/* Active State */
+.navLink.active {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--color-white);
+  font-weight: 600;
+  box-shadow: var(--shadow-md);
+}
+
+.navLink.active::before {
+  display: none;
+}
+
+/* User Section */
+.userSection {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+  flex-shrink: 0;
+}
+
+.userInfo {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.1);
+  transition: var(--transition-normal);
+}
+
+.userInfo:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-1px);
+}
+
+.userAvatar {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-white);
+  font-size: 1.2rem;
+  transition: var(--transition-normal);
+}
+
+.userInfo:hover .userAvatar {
+  transform: scale(1.1);
+}
+
+.userDetails {
   display: flex;
   flex-direction: column;
+  gap: 2px;
 }
 
-.menuItem {
+.userName {
+  color: var(--color-white);
+  font-weight: 600;
+  font-size: 0.9rem;
+  line-height: 1.2;
+}
+
+.userRole {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.8rem;
+  line-height: 1.2;
+}
+
+/* Mobile Menu Button */
+.mobileMenuButton {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--color-white);
+  font-size: 1.5rem;
+  padding: var(--spacing-sm);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: var(--transition-normal);
+}
+
+.mobileMenuButton:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: scale(1.1);
+}
+
+/* Mobile Navigation */
+.mobileNav {
+  position: fixed;
+  top: 70px;
+  right: 0;
+  width: 320px;
+  height: calc(100vh - 70px);
+  background: var(--color-white);
+  box-shadow: var(--shadow-xl);
+  transform: translateX(100%);
+  animation: slideInRight 0.3s ease-out forwards;
+  z-index: 999;
+}
+
+.mobileNavContent {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: var(--spacing-xl);
+}
+
+.mobileUserInfo {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+  background: var(--color-gray-50);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--spacing-xl);
+}
+
+.mobileUserAvatar {
+  width: 50px;
+  height: 50px;
+  border-radius: var(--radius-full);
+  background: var(--gradient-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-white);
+  font-size: 1.5rem;
+}
+
+.mobileUserDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mobileUserName {
+  color: var(--color-text);
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.mobileUserRole {
+  color: var(--color-text-light);
+  font-size: 0.9rem;
+}
+
+.mobileNavList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+}
+
+.mobileNavItem {
+  margin-bottom: var(--spacing-sm);
+}
+
+.mobileNavLink {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+  color: var(--color-text);
+  text-decoration: none;
+  border-radius: var(--radius-lg);
+  font-weight: 500;
+  transition: var(--transition-normal);
+  border: 1px solid transparent;
+}
+
+.mobileNavLink:hover {
+  background: var(--color-gray-50);
+  border-color: var(--color-gray-200);
+  transform: translateX(4px);
+}
+
+.mobileNavLink.active {
+  background: var(--color-primary);
+  color: var(--color-white);
+  border-color: var(--color-primary);
+}
+
+.mobileNavIcon {
+  font-size: 1.2rem;
+  width: 20px;
   text-align: center;
-  width: 8vw;
-  color: black;
-  font-size: medium;
-  margin: 3px;
-  /* box-shadow: 1px 3px 5px black; */
-  /* background-color: #A33193; */
 }
 
-.isSpecial {
-  color: yellow;
-  font-weight: bold;
-  font-size: x-large;
-  font-size: large;
-  /* background-color: red; */
+.mobileNavFooter {
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid var(--color-gray-200);
+}
+
+.mobileLogoutButton {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  width: 100%;
+  padding: var(--spacing-lg);
+  background: var(--color-error);
+  color: var(--color-white);
+  border: none;
+  border-radius: var(--radius-lg);
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition-normal);
+}
+
+.mobileLogoutButton:hover {
+  background: #dc2626;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.mobileLogoutIcon {
+  font-size: 1.1rem;
+}
+
+/* Mobile Overlay */
+.mobileOverlay {
+  position: fixed;
+  top: 70px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 998;
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Animations */
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInDown {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .navbar {
+    padding: 0 var(--spacing-lg);
+  }
+  
+  .brandName {
+    font-size: 1.3rem;
+  }
+  
+  .navLink {
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: 0.9rem;
+  }
+  
+  .userInfo {
+    padding: var(--spacing-xs) var(--spacing-sm);
+  }
+  
+  .userName {
+    font-size: 0.85rem;
+  }
+  
+  .userRole {
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0 var(--spacing-md);
+    height: 60px;
+  }
+
+  .authLink {
+    padding: var(--spacing-xs) var(--spacing-md);
+    font-size: 0.85rem;
+  }
+  
+  .desktopNav {
+    display: none;
+  }
+  
+  .userSection {
+    display: none;
+  }
+  
+  .mobileMenuButton {
+    display: block;
+  }
+  
+  .logo {
+    height: 35px;
+  }
+  
+  .brandName {
+    font-size: 1.2rem;
+  }
+  
+  .mobileNav {
+    top: 60px;
+    height: calc(100vh - 60px);
+    width: 280px;
+  }
+  
+  .mobileOverlay {
+    top: 60px;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    padding: 0 var(--spacing-sm);
+  }
+  
+  .logo {
+    height: 30px;
+  }
+  
+  .brandName {
+    font-size: 1.1rem;
+  }
+  
+  .mobileNav {
+    width: 100%;
+    right: 0;
+  }
+  
+  .mobileNavContent {
+    padding: var(--spacing-lg);
+  }
+  
+  .mobileUserInfo {
+    padding: var(--spacing-md);
+  }
+  
+  .mobileUserAvatar {
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+  }
+  
+  .mobileUserName {
+    font-size: 1rem;
+  }
+  
+  .mobileUserRole {
+    font-size: 0.85rem;
+  }
+}
+
+/* Focus States */
+.navLink:focus,
+.mobileNavLink:focus,
+.mobileMenuButton:focus,
+.mobileLogoutButton:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+}
+
+/* Hover Effects */
+.navbar:hover {
+  box-shadow: var(--shadow-xl);
+}
+
+.logo:hover {
+  transform: scale(1.05);
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  .navbar {
+    border-bottom: 3px solid var(--color-white);
+  }
+  
+  .navLink {
+    border: 1px solid transparent;
+  }
+  
+  .navLink:hover,
+  .navLink.active {
+    border-color: var(--color-white);
+  }
+  
+  .mobileNav {
+    border: 2px solid var(--color-text);
+  }
+}
+
+/* Print Styles */
+@media print {
+  .navbar {
+    position: static;
+    background: white;
+    color: black;
+    box-shadow: none;
+    border-bottom: 1px solid black;
+  }
+  
+  .mobileMenuButton,
+  .mobileNav,
+  .mobileOverlay {
+    display: none;
+  }
+  
+  .desktopNav {
+    display: flex;
+  }
+  
+  .userSection {
+    display: flex;
+  }
+}
+
+/* Scrollbar Styling */
+.mobileNav::-webkit-scrollbar {
+  width: 6px;
+}
+
+.mobileNav::-webkit-scrollbar-track {
+  background: var(--color-gray-100);
+  border-radius: var(--radius-full);
+}
+
+.mobileNav::-webkit-scrollbar-thumb {
+  background: var(--color-gray-400);
+  border-radius: var(--radius-full);
+}
+
+.mobileNav::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gray-500);
+}
+
+/* Custom Ant Design Overrides */
+.ant-dropdown {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.ant-dropdown-menu {
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-sm);
+}
+
+.ant-dropdown-menu-item {
+  border-radius: var(--radius-md);
+  margin-bottom: 2px;
+}
+
+.ant-dropdown-menu-item:hover {
+  background: var(--color-gray-50);
+}
+
+/* Loading States */
+.navbar.loading {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .mobileNav {
+    background: var(--color-gray-900);
+    color: var(--color-white);
+  }
+  
+  .mobileUserInfo {
+    background: var(--color-gray-800);
+  }
+  
+  .mobileUserName {
+    color: var(--color-white);
+  }
+  
+  .mobileUserRole {
+    color: var(--color-gray-400);
+  }
+  
+  .mobileNavLink {
+    color: var(--color-white);
+  }
+  
+  .mobileNavLink:hover {
+    background: var(--color-gray-800);
+    border-color: var(--color-gray-700);
+  }
+  
+  .mobileNavFooter {
+    border-color: var(--color-gray-700);
+  }
 }

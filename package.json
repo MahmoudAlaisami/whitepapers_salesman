@@ -33,7 +33,7 @@
     "typescript-eslint": "^8.24.1"
   },
   "scripts": {
-    "start": "vite",
+    "start": "vite --host",
     "dev": "vite",
     "build": "tsc && vite build",
     "serve": "vite preview",
